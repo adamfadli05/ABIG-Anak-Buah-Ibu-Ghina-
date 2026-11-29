@@ -52,6 +52,51 @@
         cursor: pointer;
         padding: 0;
       }
+      .offline-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        padding: 48px 16px;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      .offline-empty-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .offline-empty-title {
+        margin: 0 0 6px 0;
+        color: #001b7d;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .offline-empty-subtitle {
+        margin: 0 0 12px 0;
+        color: #666666;
+        font-size: 14px;
+        font-weight: 400;
+      }
+      .offline-retry-btn {
+        background: transparent;
+        border: none;
+        color: #001b7d;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 4px 8px;
+      }
+      .offline-retry-btn:hover {
+        opacity: 0.8;
+      }
       #responseModal {
         display: none;
         position: fixed !important;
@@ -317,7 +362,7 @@
       </section>
 
       <!-- Pesan Jika Data Kosong -->
-      <p id="emptyMessage" class="empty-message" style="display: none; text-align: center; padding: 20px; color: #666">Kuliner untuk pencarian atau kategori ini belum tersedia.</p>
+      <div id="emptyMessage" class="empty-message" style="display: none; text-align: center; padding: 20px; color: #666">Kuliner untuk pencarian atau kategori ini belum tersedia.</div>
 
       <!-- Navigasi Pagination -->
       <div id="paginationContainer" class="pagination-container" style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 30px;"></div>
@@ -368,6 +413,35 @@
         `;
       }
 
+      function renderKulinerOfflineUI() {
+        const foodGrid = document.getElementById("foodGrid");
+        const emptyMessage = document.getElementById("emptyMessage");
+        const paginationContainer = document.getElementById("paginationContainer");
+
+        if (foodGrid) {
+          foodGrid.innerHTML = "";
+          foodGrid.style.display = "none";
+        }
+        if (paginationContainer) {
+          paginationContainer.innerHTML = "";
+        }
+        if (emptyMessage) {
+          emptyMessage.innerHTML = `
+            <div class="offline-empty-state">
+              <div class="offline-empty-icon" aria-hidden="true">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M53.5365 24.2018C54.8261 25.4946 56.0421 26.9665 57.1045 28.5026C57.2835 28.762 57.4097 29.0543 57.4758 29.3625C57.5419 29.6707 57.5466 29.989 57.4897 30.2991C57.4328 30.6091 57.3154 30.905 57.1441 31.1697C56.9729 31.4344 56.7512 31.6627 56.4917 31.8417C56.2322 32.0208 55.94 32.1469 55.6318 32.213C55.3235 32.2791 55.0053 32.2838 54.6952 32.2269C54.3851 32.17 54.0893 32.0526 53.8246 31.8814C53.5599 31.7101 53.3315 31.4884 53.1525 31.229C51.0372 28.1368 48.2665 25.5488 45.0374 23.649C41.8084 21.7493 38.2004 20.5844 34.47 20.2374C30.7397 19.8903 26.9787 20.3696 23.4546 21.641C19.9305 22.9125 16.7299 24.9449 14.0805 27.5938C13.0565 28.6242 12.0325 29.8721 11.0981 31.2193C10.9185 31.4784 10.6895 31.6996 10.4244 31.8702C10.1593 32.0408 9.86319 32.1575 9.55297 32.2137C9.24275 32.2698 8.9245 32.2643 8.6164 32.1975C8.3083 32.1307 8.01638 32.0038 7.75731 31.8242C7.23409 31.4613 6.87643 30.9055 6.76301 30.279C6.70685 29.9688 6.71234 29.6505 6.77917 29.3424C6.846 29.0343 6.97286 28.7424 7.15251 28.4834C8.24051 26.9154 9.44371 25.4434 10.6885 24.2018C16.3713 18.5212 24.0774 15.3301 32.1125 15.3301C40.1476 15.3301 47.8537 18.5212 53.5365 24.2018ZM17.5301 30.2434C21.1542 26.6207 25.9973 24.4771 31.1157 24.2304C36.234 23.9837 41.2608 25.6516 45.2165 28.909C43.5653 29.213 42.0165 30.1569 41.0117 31.7474C39.1528 30.4818 37.0455 29.627 34.8302 29.2401C32.6149 28.8531 30.3426 28.9429 28.1648 29.5034C25.9869 30.0639 23.9536 31.0823 22.2003 32.4906C20.4471 33.8989 19.0143 35.6648 17.9973 37.6706C17.7007 38.2219 17.2004 38.6355 16.6031 38.8231C16.0058 39.0107 15.3589 38.9576 14.8003 38.6749C14.2416 38.3923 13.8156 37.9025 13.613 37.3102C13.4103 36.7178 13.4472 36.0697 13.7157 35.5042C14.6991 33.5587 15.9868 31.7828 17.5301 30.2434ZM31.2997 51.1202L34.7397 44.2305C34.2817 43.834 33.7391 43.5474 33.1533 43.3926C32.5676 43.2379 31.9542 43.2191 31.3601 43.3377C30.766 43.4563 30.2069 43.7092 29.7254 44.077C29.244 44.4448 28.853 44.9178 28.5824 45.4598C28.3117 46.0018 28.1686 46.5985 28.1639 47.2044C28.1592 47.8102 28.2931 48.4091 28.5553 48.9552C28.8175 49.5014 29.201 49.9804 29.6767 50.3556C30.1524 50.7308 30.7075 50.9923 31.2997 51.1202ZM36.7461 40.2082L38.9029 35.8946C36.3753 34.3799 33.414 33.7534 30.4895 34.1146C27.5651 34.4758 24.8452 35.804 22.7621 37.8882C21.596 39.0614 20.6622 40.4447 20.0101 41.965C19.7895 42.5414 19.7995 43.1806 20.038 43.7499C20.2764 44.3192 20.725 44.7747 21.2906 45.0218C21.8561 45.269 22.4951 45.2887 23.0749 45.077C23.6546 44.8653 24.1305 44.4384 24.4037 43.8849C24.8389 42.893 25.4277 42.0098 26.1541 41.2833C29.0341 38.4034 33.4789 38.0482 36.7461 40.2114M43.5269 33.7762L32.3397 56.1698C32.0957 56.658 31.9807 57.2005 32.0055 57.7457C32.0304 58.291 32.1942 58.8208 32.4816 59.2848C32.7689 59.7489 33.1702 60.1317 33.6472 60.3969C34.1242 60.6621 34.6611 60.801 35.2069 60.8002H57.5941C58.1401 60.8007 58.6771 60.6615 59.1541 60.3959C59.6311 60.1303 60.0322 59.747 60.3192 59.2826C60.6063 58.8182 60.7697 58.2881 60.794 57.7427C60.8183 57.1972 60.7027 56.6547 60.4581 56.1666L49.2581 33.7698C48.9927 33.2372 48.5841 32.7893 48.0782 32.4762C47.5723 32.163 46.9891 31.9972 46.3941 31.9972C45.7991 31.9972 45.2159 32.163 44.71 32.4762C44.2041 32.7893 43.7955 33.2372 43.5301 33.7698M47.9941 39.981V49.5874C47.9941 50.0117 47.8255 50.4187 47.5255 50.7187C47.2254 51.0188 46.8185 51.1874 46.3941 51.1874C45.9698 51.1874 45.5628 51.0188 45.2627 50.7187C44.9627 50.4187 44.7941 50.0117 44.7941 49.5874V39.981C44.7941 39.5566 44.9627 39.1496 45.2627 38.8496C45.5628 38.5495 45.9698 38.381 46.3941 38.381C46.8185 38.381 47.2254 38.5495 47.5255 38.8496C47.8255 39.1496 47.9941 39.5566 47.9941 39.981ZM46.3941 57.5938C45.9698 57.5938 45.5628 57.4252 45.2627 57.1251C44.9627 56.8251 44.7941 56.4181 44.7941 55.9938C44.7941 55.5694 44.9627 55.1624 45.2627 54.8624C45.5628 54.5623 45.9698 54.3937 46.3941 54.3937C46.8185 54.3937 47.2254 54.5623 47.5255 54.8624C47.8255 55.1624 47.9941 55.5694 47.9941 55.9938C47.9941 56.4181 47.8255 56.8251 47.5255 57.1251C47.2254 57.4252 46.8185 57.5938 46.3941 57.5938Z" fill="black" fill-opacity="0.5"/>
+                </svg>
+              </div>
+              <p class="offline-empty-title">Tidak ada koneksi internet</p>
+              <p class="offline-empty-subtitle">Periksa koneksi internet anda dan coba lagi</p>
+              <button type="button" class="offline-retry-btn" onclick="window.location.reload()">Coba lagi</button>
+            </div>
+          `;
+          emptyMessage.style.display = "block";
+        }
+      }
+
       window.showMapError = renderMapErrorUI;
 
       window.gm_authFailure = function () {
@@ -376,12 +450,16 @@
 
       window.addEventListener("offline", () => {
         renderMapErrorUI();
+        renderKulinerOfflineUI();
       });
 
       window.addEventListener("online", () => {
         _mapInitialized = false;
         if (typeof window.initMap === "function") {
           window.initMap();
+        }
+        if (!Array.isArray(window.allKulinerMaster) || window.allKulinerMaster.length === 0) {
+          loadKuliner(true);
         }
       });
 
@@ -538,6 +616,13 @@
         const emptyMessage = document.getElementById("emptyMessage");
         const paginationContainer = document.getElementById("paginationContainer");
 
+        if (!navigator.onLine) {
+          if (loadingIndicator) loadingIndicator.style.display = "none";
+          renderKulinerOfflineUI();
+          _kulinerLoading = false;
+          return;
+        }
+
         if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
         if (loadingIndicator) loadingIndicator.style.display = "block";
         if (paginationContainer) paginationContainer.innerHTML = "";
@@ -578,13 +663,17 @@
           scheduleMapInit();
         } catch (error) {
           console.error("Gagal memuat data kuliner:", error);
-          if (foodGrid) {
-            foodGrid.innerHTML = "";
-            foodGrid.style.display = "none";
-          }
-          if (emptyMessage) {
-            emptyMessage.textContent = "Data Tidak Dapat Dimuat, Koneksi Terputus.";
-            emptyMessage.style.display = "block";
+          if (!navigator.onLine || error instanceof TypeError) {
+            renderKulinerOfflineUI();
+          } else {
+            if (foodGrid) {
+              foodGrid.innerHTML = "";
+              foodGrid.style.display = "none";
+            }
+            if (emptyMessage) {
+              emptyMessage.textContent = "Data Tidak Dapat Dimuat, Koneksi Terputus.";
+              emptyMessage.style.display = "block";
+            }
           }
         } finally {
           if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
@@ -598,6 +687,11 @@
         const foodGrid = document.getElementById("foodGrid");
         const emptyMessage = document.getElementById("emptyMessage");
         if (!foodGrid) return;
+
+        if (!navigator.onLine) {
+          renderKulinerOfflineUI();
+          return;
+        }
 
         if (!window.allKuliner || window.allKuliner.length === 0) {
           foodGrid.innerHTML = "";
@@ -782,6 +876,12 @@
             const emptyMessage = document.getElementById("emptyMessage");
             const paginationContainer = document.getElementById("paginationContainer");
 
+            if (!navigator.onLine) {
+              if (loadingIndicator) loadingIndicator.style.display = "none";
+              renderKulinerOfflineUI();
+              return;
+            }
+
             if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
             if (loadingIndicator) loadingIndicator.style.display = "block";
             if (paginationContainer) paginationContainer.innerHTML = "";
@@ -825,13 +925,17 @@
               renderKulinerWithPagination();
             } catch (error) {
               console.error("Gagal filter kategori:", error);
-              if (foodGrid) {
-                foodGrid.innerHTML = "";
-                foodGrid.style.display = "none";
-              }
-              if (emptyMessage) {
-                emptyMessage.textContent = "Gagal memuat data kategori.";
-                emptyMessage.style.display = "block";
+              if (!navigator.onLine || error instanceof TypeError) {
+                renderKulinerOfflineUI();
+              } else {
+                if (foodGrid) {
+                  foodGrid.innerHTML = "";
+                  foodGrid.style.display = "none";
+                }
+                if (emptyMessage) {
+                  emptyMessage.textContent = "Gagal memuat data kategori.";
+                  emptyMessage.style.display = "block";
+                }
               }
             } finally {
               if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
@@ -945,6 +1049,11 @@
               const emptyMessage = document.getElementById("emptyMessage");
               const paginationContainer = document.getElementById("paginationContainer");
 
+              if (!navigator.onLine) {
+                renderKulinerOfflineUI();
+                return;
+              }
+
               if (rawKeyword === "") {
                 try {
                   if (window.selectedCategory && window.selectedCategory !== "semua") {
@@ -963,7 +1072,9 @@
                   }
                 } catch (error) {
                   console.error("Gagal mereset pencarian:", error);
-                  if (emptyMessage) {
+                  if (!navigator.onLine || error instanceof TypeError) {
+                    renderKulinerOfflineUI();
+                  } else if (emptyMessage) {
                     emptyMessage.textContent = "Gagal memuat ulang data kuliner.";
                     emptyMessage.style.display = "block";
                   }
@@ -1009,13 +1120,17 @@
                 renderKulinerWithPagination();
               } catch (error) {
                 console.error("Gagal melakukan pencarian:", error);
-                if (foodGrid) {
-                  foodGrid.innerHTML = "";
-                  foodGrid.style.display = "none";
-                }
-                if (emptyMessage) {
-                  emptyMessage.textContent = "Terjadi kesalahan saat mencari data.";
-                  emptyMessage.style.display = "block";
+                if (!navigator.onLine || error instanceof TypeError) {
+                  renderKulinerOfflineUI();
+                } else {
+                  if (foodGrid) {
+                    foodGrid.innerHTML = "";
+                    foodGrid.style.display = "none";
+                  }
+                  if (emptyMessage) {
+                    emptyMessage.textContent = "Terjadi kesalahan saat mencari data.";
+                    emptyMessage.style.display = "block";
+                  }
                 }
               } finally {
                 if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
