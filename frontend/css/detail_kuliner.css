@@ -1670,3 +1670,154 @@ iconify-icon {
     font-size: 14px !important;
   }
 }
+
+@media (max-width: 640px) {
+  .review-composer.expanded {
+    width: min(100%, 324px);
+    margin: 0 auto;
+    padding: 8px 10px 12px;
+    border: 1px solid #001b7d;
+    border-radius: 10px;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
+  .review-form-toggle-wrap {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .review-form-toggle {
+    width: min(180px, 100%);
+    min-height: 24px;
+    gap: 5px;
+    padding: 2px 6px;
+    border-bottom: 1px solid #001b7d;
+    font-size: 9px;
+  }
+
+  .review-form-toggle iconify-icon {
+    font-size: 15px;
+  }
+
+  .review-form-close {
+    top: -1px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    font-size: 17px;
+  }
+
+  .review-form-close::before {
+    content: "×";
+  }
+
+  .review-composer.expanded .review-form {
+    padding: 8px 12px 0;
+  }
+
+  .review-form-grid {
+    gap: 8px;
+  }
+
+  .review-rating-fieldset {
+    gap: 4px;
+  }
+
+  .review-form-label {
+    font-size: 7px;
+  }
+
+  .review-rating-option {
+    font-size: 18px;
+  }
+
+  #reviewRatingMessage {
+    min-height: 0;
+    margin-top: 0;
+    padding-left: 64px;
+    font-size: 6px;
+    line-height: 1.2;
+  }
+
+  .review-form-main,
+  .review-comment-row,
+  .review-form-meta {
+    width: 100%;
+  }
+
+  .review-comment-row {
+    gap: 7px;
+  }
+
+  .review-comment-row textarea {
+    width: 0;
+    flex: 1 1 0;
+  }
+
+  .review-form-main.has-photo .review-comment-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .review-photo-control,
+  .review-photo-add {
+    width: 18px;
+    height: 18px;
+  }
+
+  .review-photo-control {
+    flex-basis: 18px;
+  }
+
+  .review-photo-add iconify-icon {
+    font-size: 13px;
+  }
+
+  .review-form-main.has-photo .review-photo-control {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+  }
+
+  .review-form textarea {
+    height: 20px;
+    min-height: 20px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 8px;
+    line-height: 1.2;
+  }
+
+  .review-form-main.has-photo .review-form textarea {
+    flex: 1 1 auto;
+    height: 20px;
+    min-height: 20px;
+  }
+
+  .review-form-meta {
+    min-height: 8px;
+    gap: 1px;
+    padding-left: 25px;
+    font-size: 6px;
+    line-height: 1.2;
+  }
+
+  .review-form-main.has-photo .review-form-meta {
+    padding-left: 0;
+  }
+
+  .review-form-actions {
+    margin-top: 0;
+  }
+
+  .review-submit,
+  .review-cancel {
+    min-width: 54px;
+    min-height: 19px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 8px;
+  }
+}

@@ -1,3 +1,5 @@
+profile.html
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -5,14 +7,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profil Pengguna | Mangan Yukkk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://code.iconify.design" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/profile.css?v=31" />
+  <link rel="stylesheet" href="css/profile.css?v=36" />
   <link rel="stylesheet" href="css/responsive.css?v=4" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabase-config.js?v=profile-photo-upload-1"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js?v=profile-photo-upload-1" defer></script>
 </head>
 
 <body>
@@ -31,7 +38,7 @@
       <div id="profileContent" class="profile-layout" hidden>
         <aside class="profile-sidebar" aria-label="Menu akun">
           <div class="profile-avatar-wrap">
-            <img id="profileAvatar" class="profile-avatar" alt="Foto profil" hidden />
+            <img id="profileAvatar" class="profile-avatar" alt="Foto profil" decoding="async" hidden />
             <span id="profileAvatarFallback" class="profile-avatar-fallback" aria-hidden="true"><i
                 class="fa-solid fa-user"></i></span>
             <button id="editPhotoButton" class="avatar-edit-button" type="button" title="Ubah foto profil"
@@ -66,10 +73,23 @@
           </div>
           <input id="photoFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
           <p id="sidebarName" class="sidebar-name"></p>
-          <a class="profile-nav-link" href="saved.html"><i class="fa-solid fa-bookmark" aria-hidden="true"></i> Kuliner
-            Tersimpan</a>
-          <a class="profile-nav-link" href="reviews.html"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-            Ulasan Anda</a>
+          <a class="profile-nav-link" href="saved.html">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+            <svg class="profile-nav-icon-mobile" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v16l-6.5-4-6.5 4V5A1.5 1.5 0 0 1 7.5 3.5z" />
+            </svg>
+            Kuliner Tersimpan
+          </a>
+          <a class="profile-nav-link" href="reviews.html">
+            <svg class="profile-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M6.5 3.5h11A1.5 1.5 0 0 1 19 5v10.4l-4.1 4.1H6.5A1.5 1.5 0 0 1 5 18V5a1.5 1.5 0 0 1 1.5-1.5Z" />
+              <path fill="currentColor" d="M9 2h6a1 1 0 0 1 1 1v3H8V3a1 1 0 0 1 1-1Z" />
+              <path d="M8 8.5h7M8 11h7M8 13.5h4" fill="none" stroke="#001b7d" stroke-linecap="round" stroke-width="1.3" />
+              <path fill="currentColor" d="m13.4 16.8 4.9-4.9 2 2-4.9 4.9-3 .8z" />
+              <path d="m13.4 16.8 2 2" fill="none" stroke="#001b7d" stroke-linecap="round" stroke-width="1.1" />
+            </svg>
+            Ulasan Anda
+          </a>
         </aside>
 
         <section class="profile-main" aria-labelledby="profileTitle">
@@ -90,8 +110,7 @@
               <div class="name-edit-controls">
                 <input id="nameEditInput" name="nama" type="text" autocomplete="name" maxlength="100" required
                   aria-describedby="nameValidationMessage" />
-                <button class="inline-edit-button name-save-button" type="submit">Simpan <i class="fa-solid fa-check"
-                    aria-hidden="true"></i></button>
+                <button class="inline-edit-button name-save-button" type="submit">Simpan</button>
                 <button id="cancelNameEdit" class="inline-cancel-button" type="button">Batal</button>
                 <span id="nameValidationMessage" class="name-validation-message" role="alert" hidden></span>
               </div>
@@ -239,10 +258,10 @@
       <button id="retryConnectionButton" class="connection-retry-button" type="button">Coba lagi</button>
     </section>
   </div>
-  <script src="js/env.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/navbar.js?v=mobile-nav-1"></script>
-  <script src="js/profile.js?v=18"></script>
+  <script src="js/env.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/navbar.js?v=mobile-nav-1" defer></script>
+  <script src="js/profile.js?v=18" defer></script>
 </body>
 
 </html>
