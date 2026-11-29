@@ -798,7 +798,11 @@
                 return;
               }
 
-              const response = await fetch(`${BASE_URL}/api/filter_kuliner.php?kategori=${encodeURIComponent(selectedCat)}`);
+              const activeKeyword = document.getElementById("searchInput")?.value.trim() || "";
+              const url = activeKeyword
+                ? `${BASE_URL}/api/search.php?q=${encodeURIComponent(activeKeyword)}&kategori=${encodeURIComponent(selectedCat)}`
+                : `${BASE_URL}/api/filter_kuliner.php?kategori=${encodeURIComponent(selectedCat)}`;
+              const response = await fetch(url);
               if (!response.ok) throw new Error("Gagal mengambil data berdasarkan kategori.");
 
               const jsonResult = await response.json();
@@ -977,16 +981,28 @@
                   : [];
 
                 if (sourceData.length === 0) {
-                  const response = await fetch(`${BASE_URL}/api/search.php?q=${encodeURIComponent(rawKeyword)}`);
+                  const activeKategori = window.selectedCategory && window.selectedCategory !== "semua"
+                    ? window.selectedCategory
+                    : "";
+                  const searchUrl = activeKategori
+                    ? `${BASE_URL}/api/search.php?q=${encodeURIComponent(rawKeyword)}&kategori=${encodeURIComponent(activeKategori)}`
+                    : `${BASE_URL}/api/search.php?q=${encodeURIComponent(rawKeyword)}`;
+                  const response = await fetch(searchUrl);
                   if (response.ok) {
                     const jsonResult = await response.json();
                     sourceData = jsonResult.status && Array.isArray(jsonResult.data) ? jsonResult.data : [];
                   }
                 }
 
+                const activeKat = window.selectedCategory && window.selectedCategory !== "semua"
+                  ? window.selectedCategory.toLowerCase()
+                  : "";
                 window.allKuliner = sourceData.filter((item) => {
                   const searchableText = `${item.nama_kuliner || item.nama || ""} ${item.nama_tempat || ""} ${item.alamat || ""}`.toLowerCase();
-                  return searchWords.every((word) => searchableText.includes(word));
+                  const matchKeyword = searchWords.every((word) => searchableText.includes(word));
+                  const itemCategory = String(item.nama_kategori || item.kategori || "").toLowerCase();
+                  const matchKategori = !activeKat || itemCategory === activeKat;
+                  return matchKeyword && matchKategori;
                 });
 
                 window.currentPage = 1;

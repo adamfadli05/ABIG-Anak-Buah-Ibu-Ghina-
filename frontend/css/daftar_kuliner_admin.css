@@ -1472,18 +1472,27 @@ tbody tr:hover {
     gap: 6px;
   }
 
+  .culinary-list-page .content-header-flex #pageHeading {
+    margin: 0;
+    color: #111;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
   .culinary-list-page .content-header-flex #btnTambahKuliner {
     width: auto;
-    min-height: 32px;
+    min-height: 26px;
     flex: 0 0 auto;
-    gap: 5px;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 12px;
+    gap: 4px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 10px;
     white-space: nowrap;
   }
 
   .culinary-list-page .content-header-flex #btnTambahKuliner iconify-icon {
-    font-size: 14px;
+    font-size: 12px;
   }
 }

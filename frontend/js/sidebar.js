@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!sidebarContainer) return;
 
   const currentDir = window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1);
-  const sidebarUrl = `${window.location.origin}${currentDir}components/sidebar.html?v=3`;
+  const sidebarUrl = `${window.location.origin}${currentDir}components/sidebar.html?v=4`;
 
   let sidebarHtml = null;
 
@@ -99,13 +99,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    initLogoutHandler();
+    initLogoutHandler(setSidebarOpen);
   } catch (error) {
     console.error("Error rendering sidebar:", error);
   }
 });
 
-function initLogoutHandler() {
+function initLogoutHandler(setSidebarOpen) {
   const logoutButton = document.getElementById("adminLogoutButton");
   if (!logoutButton) return;
 
@@ -113,10 +113,10 @@ function initLogoutHandler() {
     const modalHTML = `
         <div id="logoutModalOverlay" class="modal-overlay" hidden>
           <div id="logoutConfirmDialog" class="logout-dialog" role="alertdialog" aria-modal="true">
-            <p class="logout-dialog-message">Apakah anda yakin ingin keluar ?</p>
+            <p class="logout-dialog-message">Apakah anda yakin<br />ingin keluar ?</p>
             <div class="logout-dialog-actions">
               <button id="cancelLogoutBtn" class="button button-cancel" type="button">Batal</button>
-              <button id="confirmLogoutBtn" class="button button-secondary" type="button">OKE</button>
+              <button id="confirmLogoutBtn" class="button button-secondary" type="button">Oke</button>
             </div>
           </div>
           <div id="logoutSuccessDialog" class="logout-dialog logout-success-dialog" hidden>
@@ -159,6 +159,9 @@ function initLogoutHandler() {
   }
 
   logoutButton.addEventListener("click", () => {
+    if (window.matchMedia("(max-width: 1024px)").matches) {
+      setSidebarOpen(false);
+    }
     if (overlay) overlay.hidden = false;
     showState({ confirm: true, success: false, error: false });
   });
@@ -213,14 +216,14 @@ function initLogoutHandler() {
 
   if (okSuccessBtn) {
     okSuccessBtn.addEventListener("click", () => {
-      window.location.href = "index.html";
+      window.location.href = "login.html";
     });
   }
 
   if (overlay) {
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay && !successDialog.hidden) {
-        window.location.href = "index.html";
+        window.location.href = "login.html";
       } else if (e.target === overlay && !confirmDialog.hidden) {
         overlay.hidden = true;
       }

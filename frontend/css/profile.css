@@ -120,6 +120,18 @@
 	text-align: center;
 }
 
+.profile-nav-icon {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	flex: 0 0 18px;
+	color: #fff;
+}
+
+.profile-nav-icon-mobile {
+	display: none;
+}
+
 .profile-nav-link:hover {
 	color: var(--profile-blue);
 	background: var(--profile-surface);
@@ -2763,5 +2775,29 @@ body {
 	.profile-summary {
 		padding-right: 12px;
 		padding-left: 12px;
+	}
+}
+
+@media (max-width: 640px) {
+	.profile-page {
+		border: 0;
+	}
+
+	#userNavLinks > span[aria-hidden="true"] {
+		display: none !important;
+	}
+
+	.profile-nav-link i {
+		display: none;
+	}
+
+	.profile-nav-link .profile-nav-icon-mobile,
+	.profile-nav-link .profile-nav-icon {
+		display: inline-block;
+		width: 16px;
+		height: 16px;
+		flex: 0 0 16px;
+		color: #fff;
+		font-size: 15px;
 	}
 }

@@ -90,6 +90,10 @@
         opacity: 0.8;
       }
 
+      .mobile-state-break {
+        display: none;
+      }
+
       .saved-page-heading {
         display: contents;
       }
@@ -357,42 +361,56 @@
         }
 
         .state-container {
-          gap: 6px;
-          margin-top: 16px;
+          gap: 16px;
+          margin-top: 24px;
         }
 
         .saved-state-icon {
           display: block;
-          width: 26px;
-          height: 26px;
           color: #858585;
           flex: 0 0 auto;
         }
 
+        .empty-state-icon {
+          width: 40px !important;
+          height: 40px !important;
+          font-size: 40px !important;
+        }
+
+        .error-state-icon {
+          width: 50px !important;
+          height: 50px !important;
+          font-size: 50px !important;
+        }
+
         .state-text {
-          max-width: 190px;
-          font-size: 8px;
-          line-height: 1.35;
+          max-width: 280px;
+          font-size: 12px;
+          line-height: 17px;
         }
 
         .empty-state-copy {
           display: grid;
           justify-items: center;
-          gap: 3px;
+          gap: 2px;
         }
 
         .state-description {
           display: block;
-          max-width: 190px;
+          max-width: 280px;
           margin: 0;
           color: #34343a;
-          font-size: 7px;
-          line-height: 1.35;
+          font-size: 11px;
+          line-height: 15px;
         }
 
         .state-retry-btn {
           font-size: inherit;
           line-height: inherit;
+        }
+
+        .mobile-state-break {
+          display: inline;
         }
       }
     </style>
@@ -412,10 +430,7 @@
 
       <!-- 1. Kondisi Kosong -->
       <div id="emptyState" class="state-container" style="display: none">
-        <svg class="saved-state-icon empty-state-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M6 3h12v18l-6-4-6 4z"></path>
-          <path d="m9 8 6 6m0-6-6 6" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.8"></path>
-        </svg>
+        <iconify-icon class="saved-state-icon empty-state-icon" icon="griddy-icons:bookmark-cancel-filled" aria-hidden="true"></iconify-icon>
         <div class="empty-state-copy">
           <div class="state-text">Belum ada kuliner yang tersimpan.</div>
           <p class="state-description">Yukkk, temukan dan simpan kuliner favoritmu!</p>
@@ -425,7 +440,7 @@
       <!-- 2. Kondisi Gagal Dimuat / Koneksi Terputus -->
       <div id="errorState" class="state-container" style="display: none">
         <iconify-icon class="saved-state-icon error-state-icon" icon="fluent:wifi-warning-20-filled" aria-hidden="true"></iconify-icon>
-        <div id="errorMessageText" class="state-text">Gagal memuat daftar kuliner tersimpan, silahkan <button id="retryBtn" class="state-retry-btn">Coba Lagi</button></div>
+        <div id="errorMessageText" class="state-text">Gagal memuat daftar kuliner tersimpan, <br class="mobile-state-break" />silahkan <button id="retryBtn" class="state-retry-btn">coba lagi</button></div>
       </div>
 
       <!-- 3. Daftar Kartu Kuliner Tersimpan -->
@@ -483,7 +498,7 @@
           paginationContainer.style.display = "none";
         }
         if (errorMessageText) {
-          errorMessageText.innerHTML = `Koneksi internet terputus, silahkan <button id="retryBtn" class="state-retry-btn">Coba Lagi</button>`;
+          errorMessageText.innerHTML = `Gagal memuat daftar kuliner tersimpan, <br class="mobile-state-break" />silahkan <button id="retryBtn" class="state-retry-btn">coba lagi</button>`;
           bindRetryButton();
         }
         if (errorState) errorState.style.display = "flex";
@@ -506,7 +521,7 @@
           paginationContainer.style.display = "none";
         }
         if (errorMessageText) {
-          errorMessageText.innerHTML = `Gagal memuat daftar kuliner tersimpan, silahkan <button id="retryBtn" class="state-retry-btn">Coba Lagi</button>`;
+          errorMessageText.innerHTML = `Gagal memuat daftar kuliner tersimpan, <br class="mobile-state-break" />silahkan <button id="retryBtn" class="state-retry-btn">coba lagi</button>`;
           bindRetryButton();
         }
         if (errorState) errorState.style.display = "flex";

@@ -220,6 +220,98 @@
     width: min(180px, 62vw) !important;
   }
 
+  #adminApp .admin-page-back,
+  #adminApp .category-page-back,
+  #adminApp .users-page-back {
+    display: none !important;
+  }
+
+  .sidebar-backdrop:not([hidden]) {
+    background: transparent;
+  }
+
+  #adminApp .operating-hours {
+    align-items: center !important;
+    flex-direction: row !important;
+    gap: 4px !important;
+  }
+
+  #adminApp .operating-hours > * {
+    min-width: 0;
+  }
+
+  #adminApp .operating-hours input {
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+
+  #adminApp .operating-hours > span,
+  #adminApp .time-range-separator {
+    flex: 0 0 auto;
+    align-self: center;
+    font-size: 9px;
+  }
+
+  #adminApp .form-grid > .form-field:nth-child(1) { order: 1; }
+  #adminApp .form-grid > .form-field:nth-child(3) { order: 2; }
+  #adminApp .form-grid > .form-field:nth-child(5) { order: 3; }
+  #adminApp .form-grid > .form-field:nth-child(7) { order: 4; }
+  #adminApp .form-grid > .form-field:nth-child(2) { order: 5; }
+  #adminApp .form-grid > .form-field:nth-child(4) { order: 6; }
+  #adminApp .form-grid > .form-field:nth-child(6) { order: 7; }
+  #adminApp .form-grid > .form-field:nth-child(8) { order: 8; }
+  #adminApp .form-grid > .form-field:nth-child(9) { order: 9; }
+
+  #adminApp .edit-form-grid > .form-group:nth-of-type(1) { order: 1; }
+  #adminApp .edit-form-grid > .form-group:nth-of-type(3) { order: 2; }
+  #adminApp .edit-form-grid > .form-group:nth-of-type(5) { order: 3; }
+  #adminApp .edit-form-grid > .form-group:nth-of-type(7) { order: 4; }
+  #adminApp .edit-form-grid > .form-group:nth-of-type(2) { order: 5; }
+  #adminApp .edit-form-grid > .form-group:nth-of-type(4) { order: 6; }
+  #adminApp .edit-form-grid > .form-field { order: 7; }
+  #adminApp .edit-form-grid > .form-group:nth-of-type(8) { order: 8; }
+  #adminApp .edit-form-grid > .form-group:nth-of-type(9) { order: 9; }
+  #adminApp .edit-form-grid > .edit-actions { order: 10; }
+
+  #adminApp select {
+    min-height: 36px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 11px;
+  }
+
+  #adminApp select option {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  #adminApp .form-actions,
+  #adminApp .edit-actions {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  #adminApp .form-actions > *,
+  #adminApp .edit-actions > * {
+    width: auto;
+    min-width: 48px;
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+
+  #adminApp .edit-actions .btn-cancel {
+    border: 1px solid #001b7d;
+    background: #ffffff;
+    color: #001b7d;
+  }
+
   #adminApp .summary-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
@@ -235,14 +327,14 @@
   #logoutModalOverlay .logout-dialog {
     width: min(260px, calc(100vw - 32px)) !important;
     min-height: 140px !important;
-    padding: 16px 18px 12px !important;
-    border-radius: 10px !important;
+    padding: 18px 20px 12px !important;
+    border-radius: 12px !important;
     gap: 8px !important;
   }
 
   #logoutModalOverlay #logoutConfirmDialog .logout-dialog-message {
-    max-width: 180px !important;
-    font-size: 13px !important;
+    max-width: 220px !important;
+    font-size: 18px !important;
     line-height: 1.15 !important;
   }
 
@@ -253,24 +345,32 @@
 
   #logoutModalOverlay .logout-dialog-actions {
     width: auto !important;
-    gap: 16px !important;
+    gap: 30px !important;
     margin-top: 0 !important;
   }
 
   #logoutModalOverlay .logout-dialog-actions button {
-    flex: 0 0 70px !important;
-    min-height: 26px !important;
-    padding: 0 8px !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    min-height: 27px !important;
+    padding: 0 !important;
     border-radius: 0 !important;
-    font-size: 10px !important;
+    font-size: 14px !important;
   }
 
-  #logoutModalOverlay .logout-success-dialog,
-  #logoutModalOverlay .logout-error-dialog {
+  #logoutModalOverlay .logout-success-dialog {
     min-height: 140px !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 18px 20px 10px !important;
+  }
+
+  #logoutModalOverlay .logout-error-dialog {
+    height: 150px !important;
+    min-height: 150px !important;
     justify-content: flex-start !important;
-    gap: 7px !important;
-    padding: 16px 18px 12px !important;
+    gap: 6px !important;
+    padding: 18px 20px 10px !important;
   }
 
   #logoutModalOverlay .logout-success-icon,
@@ -285,7 +385,7 @@
   #logoutModalOverlay .logout-error-title {
     max-width: 240px !important;
     margin: 0 !important;
-    font-size: 13px !important;
+    font-size: 18px !important;
     line-height: 1.2 !important;
     white-space: normal !important;
   }
@@ -293,7 +393,7 @@
   #logoutModalOverlay .logout-error-description {
     margin: 0 !important;
     color: #001b7d !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
     line-height: 1.3 !important;
     text-align: center !important;
   }
@@ -302,7 +402,7 @@
     align-self: flex-end !important;
     margin-top: auto !important;
     padding: 0 4px !important;
-    font-size: 11px !important;
+    font-size: 16px !important;
   }
 }
 
