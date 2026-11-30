@@ -601,6 +601,10 @@ function validateProfilePhotoFile(file) {
     return "Format file tidak didukung. Gunakan JPG, JPEG, PNG, atau WEBP.";
   }
 
+  if (file.size > 5 * 1024 * 1024) {
+    return "Ukuran foto maksimal 5 MB.";
+  }
+
   return "";
 }
 
@@ -660,7 +664,11 @@ async function handlePhotoFileSelection(event) {
     message.hidden = true;
   } catch (uploadError) {
     console.error("[Profile] Gagal mengganti foto profil:", uploadError);
-    showMessage(message, getRequestErrorMessage(uploadError, "Foto gagal diunggah. Silakan coba lagi."), "error");
+    const errorMessage = getRequestErrorMessage(uploadError, "Foto gagal diunggah. Silakan coba lagi.");
+    const localizedErrorMessage = /maximum allowed size|payload too large/i.test(errorMessage)
+      ? "Ukuran foto maksimal 5 MB."
+      : errorMessage;
+    showMessage(message, localizedErrorMessage, "error");
   } finally {
     isProfilePhotoUploading = false;
     document.getElementById("editPhotoButton").disabled = false;

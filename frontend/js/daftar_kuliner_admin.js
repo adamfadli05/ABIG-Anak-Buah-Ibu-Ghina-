@@ -142,60 +142,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function checkAdminAccessSilent() {
-    const rawRole = localStorage.getItem("role");
-
-    if (rawRole === "admin") {
-      if (adminApp) adminApp.hidden = false;
-      if (authState) authState.hidden = true;
-      initAdminApp();
+    if (localStorage.getItem("role") !== "admin") {
+      window.location.replace("login.html");
       return;
     }
 
-    if (!navigator.onLine) {
-      if (adminApp) adminApp.hidden = false;
-      if (authState) authState.hidden = true;
-      showTableConnectionLost();
-      return;
-    }
-
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/me.php`, {
-        credentials: "include",
-        headers: { Accept: "application/json" },
-      });
-      const result = await parseJsonSafe(response);
-
-      if (response.status >= 500) {
-        if (adminApp) adminApp.hidden = false;
-        if (authState) authState.hidden = true;
-        initAdminApp();
-        return;
-      }
-
-      if (!response.ok || !result.status || result.role !== "admin") {
-        localStorage.removeItem("user");
-        localStorage.removeItem("role");
-        localStorage.removeItem("admin_logged_in");
-        window.location.replace("index.html");
-        return;
-      }
-
-      localStorage.setItem("user", JSON.stringify(result.data || {}));
-      localStorage.setItem("role", result.role);
-
-      if (adminApp) adminApp.hidden = false;
-      if (authState) authState.hidden = true;
-      initAdminApp();
-    } catch (error) {
-      console.error("Gagal memeriksa sesi admin:", error);
-      if (!navigator.onLine || error instanceof TypeError) {
-        if (adminApp) adminApp.hidden = false;
-        if (authState) authState.hidden = true;
-        showTableConnectionLost();
-      } else {
-        window.location.replace("index.html");
-      }
-    }
+    if (adminApp) adminApp.hidden = false;
+    if (authState) authState.hidden = true;
+    initAdminApp();
   }
 
   async function fetchAllCulinaryForSearch(forceNoCache = false) {

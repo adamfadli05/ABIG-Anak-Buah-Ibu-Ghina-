@@ -5,33 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- CEK AKSES ADMIN SECARA SENYAP (SILENT CHECK) ---
   async function checkAdminAccessSilent() {
-    try {
-      const response = await fetch(`${apiBaseUrl}/api/me.php`, {
-        credentials: "include",
-        headers: { Accept: "application/json" }
-      });
-      const result = await response.json();
-
-      if (!response.ok || !result.status || result.role !== "admin") {
-        localStorage.removeItem("user");
-        localStorage.removeItem("role");
-        localStorage.removeItem("admin_logged_in");
-        window.location.replace("login.html");
-        return;
-      }
-
-      localStorage.setItem("user", JSON.stringify(result.data || {}));
-      localStorage.setItem("role", result.role);
-      if (authState) authState.hidden = true;
-      if (adminApp) adminApp.hidden = false;
-      initAdminForm();
-    } catch (error) {
-      console.error("Gagal memeriksa sesi admin:", error);
-      if (authState) {
-        authState.hidden = false;
-        authState.textContent = "Sesi admin tidak dapat diverifikasi. Periksa koneksi lalu muat ulang halaman.";
-      }
+    if (localStorage.getItem("role") !== "admin") {
+      window.location.replace("login.html");
+      return;
     }
+
+    if (authState) authState.hidden = true;
+    if (adminApp) adminApp.hidden = false;
+    initAdminForm();
   }
 
   const form = document.getElementById("addCulinaryForm");
@@ -71,29 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
       coordinate <= maximum;
   }
 
-  function formatTimeInputValue(input) {
-    const digitsOnly = (input.value || "").replace(/\D/g, "").slice(0, 4);
-    if (!digitsOnly) {
-      input.value = "";
-      return;
-    }
-
-    const hours = digitsOnly.slice(0, 2);
-    const minutes = digitsOnly.slice(2, 4);
-    input.value = minutes ? `${hours}:${minutes}` : hours;
-  }
-
-  [jamOperasionalBukaInput, jamOperasionalTutupInput].forEach((input) => {
-    if (!input) return;
-    input.addEventListener("input", () => formatTimeInputValue(input));
-    input.addEventListener("blur", () => {
-      const value = input.value.trim();
-      if (!value) return;
-      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
-        input.value = "";
-      }
-    });
-  });
   const photoHelpText = photoHelp.textContent;
 
   let uploadedFile = null;
@@ -120,10 +78,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showPhotoValidation(message) {
     photoValidationMessage = message;
-    photoPicker.classList.add("input-error");
+    photoPicker.classList.add("input-error", "photo-file-error");
     photoPicker.classList.remove("missing-photo-error");
     photoHelp.classList.add("input-error-text");
-    photoHelp.textContent = window.matchMedia("(min-width: 769px)").matches ? photoHelpText : message;
+    photoHelp.textContent = photoHelpText;
   }
 
   function showMissingPhotoValidation() {
@@ -136,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function clearPhotoValidation() {
     photoValidationMessage = "";
-    photoPicker.classList.remove("input-error", "missing-photo-error");
+    photoPicker.classList.remove("input-error", "missing-photo-error", "photo-file-error");
     photoHelp.classList.remove("input-error-text");
     photoHelp.textContent = photoHelpText;
   }
@@ -399,7 +357,6 @@ document.addEventListener("DOMContentLoaded", () => {
       missingFields.forEach((field) => field.classList.add("input-error"));
       if (photoMissing && missingFields.length === 0) {
         photoPicker.classList.add("input-error");
-        photoHelp.classList.add("input-error-text");
       }
       showFormAlert(
         photoMissing && missingFields.length === 0
@@ -438,17 +395,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (Array.from(deskripsi).length > 300) {
       return showValidationError("Deskripsi kuliner melebihi batas maksimal 300 karakter.", deskripsiInput);
     }
-    const isJamBukaValid = /^([01]\d|2[0-3]):[0-5]\d$/.test(jamBukaValue);
-    const isJamTutupValid = /^([01]\d|2[0-3]):[0-5]\d$/.test(jamTutupValue);
 
     if ((jamBukaValue && !jamTutupValue) || (!jamBukaValue && jamTutupValue)) {
-      return showValidationError("Jam operasional harus diisi lengkap dengan jam buka dan jam tutup.", jamBukaValue ? jamOperasionalTutupInput : jamOperasionalBukaInput);
-    }
-    if (jamBukaValue && !isJamBukaValid) {
-      return showValidationError("Format jam buka harus HH:MM.", jamOperasionalBukaInput);
-    }
-    if (jamTutupValue && !isJamTutupValid) {
-      return showValidationError("Format jam tutup harus HH:MM.", jamOperasionalTutupInput);
+      return showValidationError(
+        "Jam operasional harus diisi lengkap dengan jam buka dan jam tutup.",
+        jamBukaValue ? jamOperasionalTutupInput : jamOperasionalBukaInput
+      );
     }
 
     const jamOperasional = jamBukaValue && jamTutupValue ? `${jamBukaValue} - ${jamTutupValue}` : null;

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tambah Kuliner | Mangan Yukkk</title>
     <link rel="stylesheet" href="css/Dashboard_Admin.css?v=8" />
-    <link rel="stylesheet" href="css/tambah_kuliner_admin.css?v=12" />
+    <link rel="stylesheet" href="css/tambah_kuliner_admin.css?v=20" />
     <link rel="stylesheet" href="css/responsive.css?v=16" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,11 +18,14 @@
     <script src="js/supabase-config.js?v=culinary-photo-1"></script>
     <!-- Script Sidebar Terpusat -->
     <script src="js/sidebar.js?v=12" defer></script>
-    <script src="js/tambah_kuliner_admin.js?v=16" defer></script>
+    <script src="js/tambah_kuliner_admin.js?v=25" defer></script>
   </head>
   <body>
+    <main id="authState" class="page-state" role="status" aria-live="polite">
+      Memeriksa akses Admin...
+    </main>
     <!-- App Utama -->
-    <div id="adminApp" class="admin-app add-culinary-page">
+    <div id="adminApp" class="admin-app add-culinary-page" hidden>
       <!-- PEMANGGILAN SIDEBAR DINAMIS -->
       <div id="sidebar-container"></div>
 
@@ -101,15 +104,9 @@
               <div class="form-field">
                 <label>Jam Operasional</label>
                 <div class="operating-hours" aria-label="Jam operasional">
-                  <div class="time-input-wrap">
-                    <input id="jamOperasionalBuka" name="jam_buka" type="text" inputmode="numeric" maxlength="5" placeholder="--:--" aria-label="Jam buka" />
-                    <iconify-icon class="time-field-icon" icon="akar-icons:clock" aria-hidden="true"></iconify-icon>
-                  </div>
-                  <span class="time-range-separator">sampai</span>
-                  <div class="time-input-wrap">
-                    <input id="jamOperasionalTutup" name="jam_tutup" type="text" inputmode="numeric" maxlength="5" placeholder="--:--" aria-label="Jam tutup" />
-                    <iconify-icon class="time-field-icon" icon="akar-icons:clock" aria-hidden="true"></iconify-icon>
-                  </div>
+                  <input id="jamOperasionalBuka" name="jam_buka" type="time" aria-label="Jam buka" />
+                  <span>sampai</span>
+                  <input id="jamOperasionalTutup" name="jam_tutup" type="time" aria-label="Jam tutup" />
                 </div>
               </div>
 

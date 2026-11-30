@@ -14,10 +14,13 @@
     <script src="js/env.js" defer></script>
     <script src="js/config.js?v=2" defer></script>
     <script src="js/sidebar.js?v=12" defer></script>
-    <script src="js/kategori_kuliner_admin.js?v=2" defer></script>
+    <script src="js/kategori_kuliner_admin.js?v=3" defer></script>
   </head>
   <body>
-    <div id="adminApp" class="admin-app">
+    <main id="authState" class="page-state" role="status" aria-live="polite">
+      Memeriksa akses Admin...
+    </main>
+    <div id="adminApp" class="admin-app" hidden>
       <!-- Sidebar Komponen Dinamis -->
       <div id="sidebar-container"></div>
 

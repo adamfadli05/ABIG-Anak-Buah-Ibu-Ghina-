@@ -141,6 +141,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function checkAdminAccessSilent() {
+    if (localStorage.getItem("role") !== "admin") {
+      window.location.replace("login.html");
+      return;
+    }
+
     if (authState) authState.hidden = true;
     if (adminApp) adminApp.hidden = false;
 
@@ -150,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const parsed = JSON.parse(rawUser);
         if (adminName) adminName.textContent = parsed?.nama || parsed?.name || "Admin";
       }
-    } catch (e) {
+    } catch {
       if (adminName) adminName.textContent = "Admin";
     }
 
@@ -163,28 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderUsersWithPagination(totalPagesFromBE);
     }
 
-    try {
-      const result = await getJson(`${API_BASE_URL}/api/me.php`);
-      if (result.role && result.role !== "admin") {
-        try {
-          localStorage.setItem("user", JSON.stringify(result.data || {}));
-          localStorage.setItem("role", result.role);
-        } catch (_) {}
-        window.location.replace("index.html");
-        return;
-      }
-
-      try {
-        localStorage.setItem("user", JSON.stringify(result.data || {}));
-        if (result.role) localStorage.setItem("role", result.role);
-      } catch (_) {}
-      if (adminName) adminName.textContent = result.data?.nama || "Admin";
-
-      await loadUsers(Boolean(cached && cached.items.length > 0), false);
-    } catch (error) {
-      if (redirectForAccessError(error)) return;
-      await loadUsers(Boolean(cached && cached.items.length > 0), false);
-    }
+    await loadUsers(Boolean(cached && cached.items.length > 0), false);
   }
 
   window.changePage = function (page) {
@@ -371,9 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (!navigator.onLine) {
-      if (!initialData || initialData.length === 0) {
-        showOfflineState();
-      }
+      showOfflineState();
       return;
     }
 
@@ -404,6 +386,11 @@ document.addEventListener("DOMContentLoaded", () => {
           ? result
           : [];
 
+      if (!navigator.onLine) {
+        showOfflineState();
+        return;
+      }
+
       totalPagesFromBE = resolveTotalPages(result, rawData);
 
       window.allUsers = rawData;
@@ -417,20 +404,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (loading) loading.hidden = true;
       if (redirectForAccessError(error)) return;
 
-      if (!initialData || initialData.length === 0) {
-        const isOffline = !navigator.onLine || error instanceof TypeError;
-        if (isOffline) {
-          showOfflineState();
-        } else {
-          if (errorTitle) {
-            errorTitle.textContent = "Daftar Pengguna Gagal Dimuat";
-          }
-          if (errorMessage) {
-            errorMessage.textContent =
-              error.message || "Terjadi kesalahan saat memuat data pengguna.";
-          }
-          if (errorState) errorState.hidden = false;
+      const isOffline = !navigator.onLine || error instanceof TypeError;
+      if (isOffline) {
+        showOfflineState();
+      } else if (!initialData || initialData.length === 0) {
+        if (errorTitle) {
+          errorTitle.textContent = "Daftar Pengguna Gagal Dimuat";
         }
+        if (errorMessage) {
+          errorMessage.textContent =
+            error.message || "Terjadi kesalahan saat memuat data pengguna.";
+        }
+        if (errorState) errorState.hidden = false;
       }
     } finally {
       if (loading) loading.hidden = true;
@@ -439,10 +424,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.addEventListener("offline", () => {
-    if (!readUsersCache()?.items?.length) {
-      showOfflineState();
-    }
+    showOfflineState();
   });
+  window.addEventListener("online", () => loadUsers(true, false));
 
   if (searchInput) {
     let searchTimeout = null;

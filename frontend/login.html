@@ -193,6 +193,20 @@
 
     function getLoginRedirect(role) {
       const returnTo = new URLSearchParams(window.location.search).get("returnTo");
+      if (role === "admin" && returnTo) {
+        const target = new URL(returnTo, window.location.href);
+        const adminPages = [
+          "Dashboard_Admin.html",
+          "daftar_kuliner_admin.html",
+          "edit_kuliner_admin.html",
+          "kategori_kuliner_admin.html",
+          "pengguna_admin.html",
+          "tambah_kuliner_admin.html",
+        ].map((page) => new URL(page, window.location.href).pathname);
+        if (target.origin === window.location.origin && adminPages.includes(target.pathname)) {
+          return target.href;
+        }
+      }
       if (role === "user" && returnTo) {
         const target = new URL(returnTo, window.location.href);
         const detailPage = new URL("detail_kuliner.html", window.location.href);
@@ -348,6 +362,7 @@
         console.info("[API Request] POST /api/login.php");
         const res = await fetch(`${BASE_URL}/api/login.php`, {
           method: "POST",
+          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password }),
         });

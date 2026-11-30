@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const API_URL = `${API_BASE_URL}/api/admin/kategori.php`;
   const VALID_CATEGORY_NAME_REGEX = /^[A-Za-z\s]+$/;
 
+  const authState = document.getElementById("authState");
+  const adminApp = document.getElementById("adminApp");
   const tableCardContainer = document.getElementById("tableCardContainer");
   const tableLoading = document.getElementById("tableLoading");
   const tableError = document.getElementById("tableError");
@@ -125,41 +127,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function checkAdminAccessSilent() {
-    const rawRole = localStorage.getItem("role");
-
-    if (rawRole === "admin") {
-      await fetchKategoriData();
+    if (localStorage.getItem("role") !== "admin") {
+      window.location.replace("login.html");
       return;
     }
 
-    try {
-      const meUrl = `${API_BASE_URL}/api/me.php`;
-      const response = await fetch(meUrl, {
-        credentials: "include",
-        headers: { Accept: "application/json" },
-      });
-      const result = await parseJsonSafe(response);
-
-      if (response.status >= 500) {
-        await fetchKategoriData();
-        return;
-      }
-
-      if (!response.ok || !result.status || result.role !== "admin") {
-        localStorage.removeItem("user");
-        localStorage.removeItem("role");
-        localStorage.removeItem("admin_logged_in");
-        window.location.replace("index.html");
-        return;
-      }
-
-      localStorage.setItem("user", JSON.stringify(result.data || {}));
-      localStorage.setItem("role", result.role);
-
-      await fetchKategoriData();
-    } catch (_) {
-      await fetchKategoriData();
-    }
+    if (authState) authState.hidden = true;
+    if (adminApp) adminApp.hidden = false;
+    await fetchKategoriData();
   }
 
   function showTableErrorUI(isOffline) {
@@ -197,9 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (!navigator.onLine) {
-      if (!cached || cached.length === 0) {
-        showTableErrorUI(true);
-      }
+      showTableErrorUI(true);
       return;
     }
 
@@ -216,6 +189,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const result = await parseJsonSafe(response);
+      if (!navigator.onLine) {
+        showTableErrorUI(true);
+        return;
+      }
+
       if (Array.isArray(result)) {
         kategoriData = result;
       } else if (result && Array.isArray(result.data)) {
@@ -230,11 +208,15 @@ document.addEventListener("DOMContentLoaded", () => {
       renderTable(kategoriData);
     } catch (_) {
       if (tableLoading) tableLoading.hidden = true;
-      if (!cached || cached.length === 0) {
-        showTableErrorUI(!navigator.onLine);
+      const isOffline = !navigator.onLine || _ instanceof TypeError;
+      if (isOffline || !cached || cached.length === 0) {
+        showTableErrorUI(isOffline);
       }
     }
   }
+
+  window.addEventListener("offline", () => showTableErrorUI(true));
+  window.addEventListener("online", () => fetchKategoriData(true));
 
   if (btnReloadKategori) {
     btnReloadKategori.addEventListener("click", () => fetchKategoriData(true));
