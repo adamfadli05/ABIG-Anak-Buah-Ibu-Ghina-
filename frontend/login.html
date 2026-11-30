@@ -316,7 +316,7 @@
       const emailWrapper = emailInput.closest(".input-wrapper");
       const passwordWrapper = passwordInput.closest(".input-wrapper");
 
-      // VALIDASI JIKA KEDUANYA KOSONG ATAU SALAH SATU KOSONG (KEDUANYA JADI MERAH)
+      // VALIDASI JIKA KEDUANYA KOSONG ATAU SALAH SATU KOSONG (HANYA YANG KOSONG JADI MERAH)
       if (!email && !password) {
         emailWrapper.classList.add("error");
         passwordWrapper.classList.add("error");
@@ -326,13 +326,11 @@
 
       if (!email) {
         emailWrapper.classList.add("error");
-        passwordWrapper.classList.add("error");
         showError("Email dan kata sandi wajib di isi");
         return;
       }
 
       if (!password) {
-        emailWrapper.classList.add("error");
         passwordWrapper.classList.add("error");
         showError("Email dan kata sandi wajib di isi");
         return;

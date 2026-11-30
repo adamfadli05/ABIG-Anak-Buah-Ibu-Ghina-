@@ -456,9 +456,13 @@
     <script src="js/navbar.js?v=mobile-nav-1"></script>
     <script>
       window.allSavedKuliner = [];
+      window.cachedTempat = null;
+      window.cachedKuliner = null;
+      window._kulinerCacheTime = 0;
       window.currentPage = 1;
       window.itemsPerPage = 20;
       let totalSavedPages = 1;
+      let _inflightBundlePromise = null;
       const SAVED_CACHE_KEY = "mangan_yukk_saved_cache_v1";
       const savedPageCache = new Map();
 
@@ -525,6 +529,156 @@
           bindRetryButton();
         }
         if (errorState) errorState.style.display = "flex";
+      }
+
+      async function fetchTempatDanKulinerCached(forceRefresh = false) {
+        if (
+          !forceRefresh &&
+          Array.isArray(window.cachedTempat) &&
+          Array.isArray(window.cachedKuliner) &&
+          window._kulinerCacheTime &&
+          Date.now() - window._kulinerCacheTime < 60000
+        ) {
+          return {
+            tempat: window.cachedTempat,
+            kuliner: window.cachedKuliner,
+          };
+        }
+
+        if (!forceRefresh && _inflightBundlePromise) {
+          return _inflightBundlePromise;
+        }
+
+        _inflightBundlePromise = (async () => {
+          const [resTempat, resKuliner] = await Promise.all([
+            fetch(`${BASE_URL}/api/tempat_kuliner.php`),
+            fetch(`${BASE_URL}/api/kuliner.php`),
+          ]);
+
+          if (!resTempat.ok || !resKuliner.ok) {
+            throw new Error("Gagal mengambil data dari server.");
+          }
+
+          const [jsonTempat, jsonKuliner] = await Promise.all([
+            resTempat.json(),
+            resKuliner.json(),
+          ]);
+
+          if (!jsonTempat.status || !Array.isArray(jsonTempat.data)) {
+            throw new Error("Format data tempat kuliner tidak sesuai.");
+          }
+          if (!jsonKuliner.status || !Array.isArray(jsonKuliner.data)) {
+            throw new Error("Format data kuliner tidak sesuai.");
+          }
+
+          window.cachedTempat = jsonTempat.data;
+          window.cachedKuliner = jsonKuliner.data;
+          window._kulinerCacheTime = Date.now();
+
+          return {
+            tempat: window.cachedTempat,
+            kuliner: window.cachedKuliner,
+          };
+        })().finally(() => {
+          _inflightBundlePromise = null;
+        });
+
+        return _inflightBundlePromise;
+      }
+
+      function mapSavedKulinerItems(rawList, tempatList = [], kulinerList = []) {
+        const tempatByIdKuliner = new Map();
+        const tempatByIdTempat = new Map();
+        tempatList.forEach((t) => {
+          if (t.id_kuliner !== undefined && t.id_kuliner !== null && !tempatByIdKuliner.has(String(t.id_kuliner))) {
+            tempatByIdKuliner.set(String(t.id_kuliner), t);
+          }
+          if (t.id_tempat !== undefined && t.id_tempat !== null) {
+            tempatByIdTempat.set(String(t.id_tempat), t);
+          }
+        });
+
+        const kulinerMap = new Map();
+        kulinerList.forEach((k) => {
+          if (k.id_kuliner !== undefined && k.id_kuliner !== null) {
+            kulinerMap.set(String(k.id_kuliner), k);
+          }
+        });
+
+        return rawList.map((fav) => {
+          const detailKuliner =
+            (fav.id_kuliner !== undefined && fav.id_kuliner !== null
+              ? kulinerMap.get(String(fav.id_kuliner))
+              : null) || {};
+          const detailTempat =
+            (fav.id_tempat !== undefined && fav.id_tempat !== null
+              ? tempatByIdTempat.get(String(fav.id_tempat))
+              : null) ||
+            (fav.id_kuliner !== undefined && fav.id_kuliner !== null
+              ? tempatByIdKuliner.get(String(fav.id_kuliner))
+              : null) ||
+            {};
+
+          const ratingVal = Number(
+            fav.rata_rata_rating ??
+              detailTempat.rata_rata_rating ??
+              detailKuliner.rata_rata_rating ??
+              fav.rating ??
+              detailTempat.rating ??
+              detailKuliner.rating ??
+              0
+          );
+
+          const hargaVal =
+            fav.harga !== undefined && fav.harga !== null
+              ? fav.harga
+              : detailTempat.harga !== undefined && detailTempat.harga !== null
+                ? detailTempat.harga
+                : (detailKuliner.harga ?? 0);
+
+          return {
+            ...detailTempat,
+            ...fav,
+            id_kuliner: fav.id_kuliner ?? detailTempat.id_kuliner ?? detailKuliner.id_kuliner ?? "",
+            id_tempat: fav.id_tempat ?? detailTempat.id_tempat ?? "",
+            nama_kuliner:
+              fav.nama_kuliner ||
+              detailTempat.nama_kuliner ||
+              detailKuliner.nama_kuliner ||
+              detailKuliner.nama ||
+              fav.nama ||
+              "",
+            nama_tempat:
+              fav.nama_tempat ||
+              detailTempat.nama_tempat ||
+              "Tempat belum tersedia",
+            alamat:
+              fav.alamat ||
+              detailTempat.alamat ||
+              "Alamat belum tersedia",
+            kategori:
+              fav.kategori ||
+              detailKuliner.kategori ||
+              detailKuliner.nama_kategori ||
+              detailTempat.kategori ||
+              "",
+            deskripsi:
+              fav.deskripsi ||
+              detailKuliner.deskripsi ||
+              detailKuliner.deskripsi_kuliner ||
+              detailTempat.deskripsi ||
+              "",
+            foto:
+              fav.foto ||
+              fav.foto_makanan ||
+              fav.foto_kuliner ||
+              detailTempat.foto ||
+              detailKuliner.foto ||
+              "",
+            harga: hargaVal,
+            rata_rata_rating: Number.isFinite(ratingVal) ? ratingVal : 0,
+          };
+        });
       }
 
       function readSavedCache() {
@@ -637,7 +791,21 @@
             return;
           }
 
-          const freshList = Array.isArray(result.data) ? result.data : [];
+          const rawList = Array.isArray(result.data) ? result.data : [];
+          let tempatList = Array.isArray(window.cachedTempat) ? window.cachedTempat : [];
+          let kulinerList = Array.isArray(window.cachedKuliner) ? window.cachedKuliner : [];
+
+          if (rawList.length > 0) {
+            try {
+              const bundle = await fetchTempatDanKulinerCached(forceNoCache);
+              tempatList = bundle.tempat;
+              kulinerList = bundle.kuliner;
+            } catch (bundleErr) {
+              console.warn("Gagal sinkronisasi detail tempat/kuliner, memakai data favorit langsung:", bundleErr);
+            }
+          }
+
+          const freshList = mapSavedKulinerItems(rawList, tempatList, kulinerList);
           const pagination = result.pagination || {};
           const computedPages =
             Number(pagination.total_pages) ||
@@ -733,20 +901,17 @@
       }
 
       function renderFoodCard(item) {
-        const rawPhoto = item.foto_makanan || item.foto_kuliner || item.foto || "";
-        const photo = getSafePhoto(rawPhoto);
-
-        const name = escapeHTML(item.nama_kuliner || item.nama || "Nama kuliner");
+        const name = escapeHTML(item.nama_tempat || item.nama_kuliner || item.nama || "Nama kuliner");
         const place = escapeHTML(item.nama_tempat || "Tempat belum tersedia");
         const address = escapeHTML(item.alamat || "Alamat belum tersedia");
-
         const numericPrice = Number(item.harga);
         const price = Number.isFinite(numericPrice) ? numericPrice.toLocaleString("id-ID") : "0";
-        const ratingNum = Number(item.rata_rata_rating || 0).toFixed(1);
+        const photo = getSafePhoto(item.foto || item.foto_tempat || item.foto_kuliner || item.foto_makanan);
+        const ratingNum = Number(item.rata_rata_rating || item.rating || 0).toFixed(1);
 
         const dataQuery = new URLSearchParams({
           id: item.id_tempat || item.id_kuliner || "",
-          nama: item.nama_kuliner || item.nama_tempat || "Kuliner",
+          nama: item.nama_kuliner || item.nama || item.nama_tempat || "Kuliner",
           deskripsi: item.deskripsi || "Deskripsi belum tersedia.",
           foto: photo,
           harga: item.harga || "0",
@@ -759,7 +924,7 @@
 
         return `
           <a href="detail_kuliner.html?${dataQuery}" class="food-card" style="text-decoration: none; color: inherit; cursor: pointer; display: flex; flex-direction: column;">
-            <img class="food-photo" src="${photo}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/555555?text=Kuliner'" />
+            <img class="food-photo" src="${photo}" alt="${name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/555555?text=Kuliner'" />
             <h3 class="food-name">${name}</h3>
             <div class="food-location">
               <iconify-icon icon="material-symbols:location-on" aria-hidden="true"></iconify-icon>

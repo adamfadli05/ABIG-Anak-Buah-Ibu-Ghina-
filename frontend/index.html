@@ -785,7 +785,7 @@
       }
 
       function renderFoodCard(item) {
-        const name = escapeHTML(item.nama_kuliner || item.nama || "Nama kuliner");
+        const name = escapeHTML(item.nama_tempat || item.nama_kuliner || item.nama || "Nama kuliner");
         const place = escapeHTML(item.nama_tempat || "Tempat belum tersedia");
         const address = escapeHTML(item.alamat || "Alamat belum tersedia");
         const numericPrice = Number(item.harga);

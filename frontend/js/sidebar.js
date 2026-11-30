@@ -216,14 +216,14 @@ function initLogoutHandler(setSidebarOpen) {
 
   if (okSuccessBtn) {
     okSuccessBtn.addEventListener("click", () => {
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     });
   }
 
   if (overlay) {
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay && !successDialog.hidden) {
-        window.location.href = "login.html";
+        window.location.href = "index.html";
       } else if (e.target === overlay && !confirmDialog.hidden) {
         overlay.hidden = true;
       }

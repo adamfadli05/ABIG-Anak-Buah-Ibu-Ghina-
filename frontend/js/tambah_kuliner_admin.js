@@ -1,17 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   const apiBaseUrl = (window.BASE_URL || window.location.origin).replace(/\/+$/, "");
+  const adminApp = document.getElementById("adminApp");
+  const authState = document.getElementById("authState");
 
   // --- CEK AKSES ADMIN SECARA SENYAP (SILENT CHECK) ---
   async function checkAdminAccessSilent() {
-    const rawRole = localStorage.getItem("role");
-    
-    // Jika di local/storage sudah ada role admin, langsung jalankan inisialisasi form
-    if (rawRole === "admin") {
-      initAdminForm();
-      return;
-    }
-
-    // Jika belum ada data lokal, lakukan verifikasi senyap ke server
     try {
       const response = await fetch(`${apiBaseUrl}/api/me.php`, {
         credentials: "include",
@@ -23,17 +16,21 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.removeItem("user");
         localStorage.removeItem("role");
         localStorage.removeItem("admin_logged_in");
-        window.location.replace("index.html");
+        window.location.replace("login.html");
         return;
       }
 
       localStorage.setItem("user", JSON.stringify(result.data || {}));
       localStorage.setItem("role", result.role);
-      
+      if (authState) authState.hidden = true;
+      if (adminApp) adminApp.hidden = false;
       initAdminForm();
     } catch (error) {
       console.error("Gagal memeriksa sesi admin:", error);
-      window.location.replace("index.html");
+      if (authState) {
+        authState.hidden = false;
+        authState.textContent = "Sesi admin tidak dapat diverifikasi. Periksa koneksi lalu muat ulang halaman.";
+      }
     }
   }
 

@@ -20,6 +20,10 @@
   let allKulinerData = [];
   let currentAdminPage = 1;
   const itemsPerPageAdmin = 20;
+  let cachedTempat = null;
+  let cachedKuliner = null;
+  let kulinerCacheTime = 0;
+  let inflightBundlePromise = null;
 
   function showDashboardOffline() {
     if (dashboardContent) dashboardContent.hidden = true;
@@ -37,7 +41,7 @@
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return null;
-      if (parsed._cachedAt && (Date.now() - parsed._cachedAt > 60000)) return null;
+      if (parsed._cachedAt && Date.now() - parsed._cachedAt > 60000) return null;
       return parsed;
     } catch (_) {
       return null;
@@ -46,10 +50,13 @@
 
   function writeDashboardCache(payload) {
     try {
-      localStorage.setItem(DASHBOARD_CACHE_KEY, JSON.stringify({
-        ...payload,
-        _cachedAt: Date.now()
-      }));
+      localStorage.setItem(
+        DASHBOARD_CACHE_KEY,
+        JSON.stringify({
+          ...payload,
+          _cachedAt: Date.now(),
+        })
+      );
     } catch (_) {}
   }
 
@@ -93,6 +100,83 @@
     }
 
     return result;
+  }
+
+  async function fetchTempatDanKulinerCached(forceRefresh = false) {
+    if (
+      !forceRefresh &&
+      Array.isArray(cachedTempat) &&
+      Array.isArray(cachedKuliner) &&
+      kulinerCacheTime &&
+      Date.now() - kulinerCacheTime < 60000
+    ) {
+      return {
+        tempat: cachedTempat,
+        kuliner: cachedKuliner,
+      };
+    }
+
+    if (!forceRefresh && inflightBundlePromise) {
+      return inflightBundlePromise;
+    }
+
+    inflightBundlePromise = (async () => {
+      const [jsonTempat, jsonKuliner] = await Promise.all([
+        getJson(`${API_BASE_URL}/api/tempat_kuliner.php`),
+        getJson(`${API_BASE_URL}/api/kuliner.php`),
+      ]);
+
+      if (!jsonTempat.status || !Array.isArray(jsonTempat.data)) {
+        throw new Error("Format data tempat kuliner tidak sesuai.");
+      }
+      if (!jsonKuliner.status || !Array.isArray(jsonKuliner.data)) {
+        throw new Error("Format data kuliner tidak sesuai.");
+      }
+
+      cachedTempat = jsonTempat.data;
+      cachedKuliner = jsonKuliner.data;
+      kulinerCacheTime = Date.now();
+
+      return {
+        tempat: cachedTempat,
+        kuliner: cachedKuliner,
+      };
+    })().finally(() => {
+      inflightBundlePromise = null;
+    });
+
+    return inflightBundlePromise;
+  }
+
+  function mapTempatDanKuliner(tempat = [], kuliner = []) {
+    const kulinerMap = new Map();
+    kuliner.forEach((k) => {
+      kulinerMap.set(String(k.id_kuliner), k);
+    });
+
+    return tempat.map((item) => {
+      const detailKuliner = kulinerMap.get(String(item.id_kuliner)) || {};
+      const ratingVal = Number(
+        item.rata_rata_rating ??
+          detailKuliner.rata_rata_rating ??
+          item.rating ??
+          detailKuliner.rating ??
+          0
+      );
+
+      return {
+        ...item,
+        nama_kuliner: item.nama_kuliner || detailKuliner.nama_kuliner || detailKuliner.nama || "",
+        kategori: detailKuliner.kategori || detailKuliner.nama_kategori || item.kategori || "",
+        deskripsi: detailKuliner.deskripsi || detailKuliner.deskripsi_kuliner || "",
+        foto: item.foto || detailKuliner.foto || "",
+        harga:
+          item.harga !== undefined && item.harga !== null
+            ? item.harga
+            : detailKuliner.harga ?? 0,
+        rata_rata_rating: Number.isFinite(ratingVal) ? ratingVal : 0,
+      };
+    });
   }
 
   // --- CEK AKSES ADMIN SECARA SENYAP (SILENT CHECK) TANPA LOADING SCREEN ---
@@ -211,14 +295,15 @@
     const fragment = document.createDocumentFragment();
 
     paginatedItems.forEach((item) => {
-      const title = String(item.nama_kuliner || item.nama_tempat || "").trim() || "Kuliner";
+      const title =
+        String(item.nama_tempat || item.nama_kuliner || item.nama || "").trim() || "Kuliner";
       const card = document.createElement("div");
       card.className = "culinary-card culinary-card-static";
 
       const photo = document.createElement("img");
       photo.className = "culinary-photo";
       photo.decoding = "async";
-      photo.src = resolvePhoto(item.foto);
+      photo.src = resolvePhoto(item.foto || item.foto_tempat || item.foto_kuliner);
       photo.alt = title;
       photo.addEventListener(
         "error",
@@ -327,12 +412,12 @@
         return;
       }
 
-      const [dashSettled, culinarySettled] = await Promise.allSettled([
+      const [dashSettled, bundleSettled] = await Promise.allSettled([
         getJson(`${API_BASE_URL}/api/admin/dashboard.php`),
-        getJson(`${API_BASE_URL}/api/tempat_kuliner.php`),
+        fetchTempatDanKulinerCached(),
       ]);
 
-      const requestResults = [dashSettled, culinarySettled];
+      const requestResults = [dashSettled, bundleSettled];
       const networkFailures = requestResults.filter(
         (result) => result.status === "rejected" && result.reason instanceof TypeError
       ).length;
@@ -356,21 +441,14 @@
         console.error("Gagal memuat ringkasan dashboard:", dashSettled.reason);
       }
 
-      if (culinarySettled.status === "fulfilled") {
-        const culinaryResult = culinarySettled.value;
-        if (culinaryResult.status && Array.isArray(culinaryResult.data)) {
-          nextCulinary = culinaryResult.data.map((item) => ({
-            ...item,
-            rata_rata_rating: Number(item.rata_rata_rating ?? item.rating ?? 0),
-          }));
-          allKulinerData = nextCulinary;
-          currentAdminPage = 1;
-          renderCulinaryWithPagination();
-        } else {
-          culinaryEmpty.hidden = false;
-        }
+      if (bundleSettled.status === "fulfilled") {
+        const { tempat, kuliner } = bundleSettled.value;
+        nextCulinary = mapTempatDanKuliner(tempat, kuliner);
+        allKulinerData = nextCulinary;
+        currentAdminPage = 1;
+        renderCulinaryWithPagination();
       } else {
-        console.error("Gagal memuat kartu kuliner:", culinarySettled.reason);
+        console.error("Gagal memuat kartu kuliner:", bundleSettled.reason);
         if (!nextCulinary || nextCulinary.length === 0) {
           culinaryEmpty.hidden = false;
         }
