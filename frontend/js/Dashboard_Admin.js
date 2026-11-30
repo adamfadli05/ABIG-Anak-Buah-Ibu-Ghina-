@@ -36,7 +36,9 @@
       const raw = localStorage.getItem(DASHBOARD_CACHE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === "object" ? parsed : null;
+      if (!parsed || typeof parsed !== "object") return null;
+      if (parsed._cachedAt && (Date.now() - parsed._cachedAt > 60000)) return null;
+      return parsed;
     } catch (_) {
       return null;
     }
@@ -44,7 +46,10 @@
 
   function writeDashboardCache(payload) {
     try {
-      localStorage.setItem(DASHBOARD_CACHE_KEY, JSON.stringify(payload));
+      localStorage.setItem(DASHBOARD_CACHE_KEY, JSON.stringify({
+        ...payload,
+        _cachedAt: Date.now()
+      }));
     } catch (_) {}
   }
 

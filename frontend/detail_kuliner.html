@@ -1248,7 +1248,7 @@
 
             const isEditing = Boolean(editingReviewId);
             submitReview.disabled = true;
-            submitReview.textContent = isEditing ? "Menyimpan..." : "Mengirim...";
+            submitReview.textContent = isEditing ? "Menyimpan" : "Mengirim";
             reviewFormMessage.textContent = "";
             try {
               let foto_url = uploadedReviewPhotoUrl;
@@ -1304,7 +1304,7 @@
               clearReviewPhoto();
               document.getElementById("reviewCharacterCount").textContent = "0/200";
               setReviewFormVisible(false);
-              submitReview.textContent = "Kirim Ulasan";
+              submitReview.textContent = "Kirim";
               cancelReviewEdit.hidden = true;
 
               if (isEditing) {
@@ -1341,7 +1341,7 @@
               showReviewFeedback(failureMessage, () => reviewForm.requestSubmit(), true);
             } finally {
               submitReview.disabled = false;
-              submitReview.textContent = editingReviewId ? "Simpan Perubahan" : "Kirim Ulasan";
+              submitReview.textContent = editingReviewId ? "Simpan Perubahan" : "Kirim";
             }
           });
         } catch (error) {

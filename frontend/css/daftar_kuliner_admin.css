@@ -993,9 +993,9 @@ tbody tr:hover {
 
   .admin-page-back {
     display: inline-grid;
-    width: 20px;
-    height: 20px;
-    flex: 0 0 20px;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
     place-items: center;
     border-radius: 50%;
     background: #001b7d;
@@ -1007,47 +1007,47 @@ tbody tr:hover {
   .content-header-flex h2 {
     margin: 0;
     color: #111;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
     white-space: nowrap;
   }
 
   #btnTambahKuliner {
-    min-height: 22px;
-    gap: 3px;
-    padding: 4px 6px;
-    border-radius: 3px;
-    font-size: 7px;
+    min-height: 28px;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 10px;
     white-space: nowrap;
   }
 
   #btnTambahKuliner iconify-icon {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .search-toolbar {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .search-input-wrapper {
-    min-height: 23px;
-    padding: 0 7px;
-    border-radius: 14px;
+    min-height: 30px;
+    padding: 0 9px;
+    border-radius: 15px;
   }
 
   .search-input-wrapper iconify-icon {
-    margin-right: 5px;
-    font-size: 12px;
+    margin-right: 6px;
+    font-size: 14px;
   }
 
   .search-input-wrapper input {
-    min-height: 21px;
-    padding: 3px 0;
-    font-size: 8px;
+    min-height: 28px;
+    padding: 4px 0;
+    font-size: 10.5px;
   }
 
   .table-card {
-    border-radius: 4px;
+    border-radius: 8px 8px 6px 6px;
     box-shadow: none;
   }
 
@@ -1062,93 +1062,105 @@ tbody tr:hover {
 
   .kuliner-admin-table th,
   .kuliner-admin-table td {
-    overflow-wrap: anywhere;
-    padding: 3px 2px;
-    font-size: 8px;
-    line-height: 1.1;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+    padding: 6px 4px;
+    font-size: 9.5px;
+    line-height: 1.25;
   }
 
   .kuliner-admin-table th {
-    padding: 3px 1px;
-    font-size: 7px;
+    padding: 7px 3px;
+    font-size: 9px;
+  }
+
+  .kuliner-admin-table thead th:first-child {
+    border-top-left-radius: 8px;
+  }
+
+  .kuliner-admin-table thead th:last-child {
+    border-top-right-radius: 8px;
   }
 
   .kuliner-admin-table th:nth-child(1),
   .kuliner-admin-table td:nth-child(1) {
-    width: 8%;
+    width: 7%;
   }
 
   .kuliner-admin-table th:nth-child(2),
   .kuliner-admin-table td:nth-child(2) {
-    width: 12%;
+    width: 20%;
   }
 
   .kuliner-admin-table th:nth-child(3),
   .kuliner-admin-table td:nth-child(3) {
-    width: 21%;
+    width: 15%;
     white-space: normal;
   }
 
   .kuliner-admin-table th:nth-child(4),
   .kuliner-admin-table td:nth-child(4) {
-    width: 14%;
+    width: 15%;
   }
 
   .kuliner-admin-table th:nth-child(5),
   .kuliner-admin-table td:nth-child(5) {
-    width: 27%;
+    width: 23%;
   }
 
   .kuliner-admin-table th:nth-child(6),
   .kuliner-admin-table td:nth-child(6) {
-    width: 18%;
+    width: 20%;
   }
 
   .table-img {
-    width: 30px;
-    height: 30px;
-    border-radius: 3px;
+    width: 54px;
+    height: 54px;
+    border-radius: 6px;
   }
 
   .action-buttons {
-    gap: 2px;
+    gap: 4px;
   }
 
   .btn-action {
     width: 100%;
-    min-height: 13px;
-    gap: 2px;
-    padding: 2px 3px;
-    border-radius: 7px;
-    font-size: 6px;
+    min-height: 20px;
+    gap: 4px;
+    padding: 2px 5px;
+    border-radius: 12px;
+    font-size: 8.5px;
+    white-space: nowrap;
   }
 
   .btn-edit iconify-icon,
   .btn-delete iconify-icon {
-    padding: 2px;
-    font-size: 7px;
+    flex: 0 0 auto;
+    padding: 3px;
+    font-size: 9px;
   }
 
   .pagination-container {
-    gap: 4px !important;
-    margin-top: 12px !important;
+    gap: 5px !important;
+    margin-top: 14px !important;
   }
 
   .pagination-arrow {
-    width: 16px;
-    height: 16px;
-    flex-basis: 16px;
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
   }
 
   .pagination-number {
-    min-width: 16px;
-    min-height: 18px;
-    padding: 2px;
-    font-size: 8px;
+    min-width: 20px;
+    min-height: 22px;
+    padding: 2px 3px;
+    font-size: 10px;
   }
 
   .pagination-container > span {
-    font-size: 8px !important;
+    font-size: 10px !important;
   }
 
   .culinary-empty-state {

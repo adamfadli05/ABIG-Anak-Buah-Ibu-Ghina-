@@ -754,7 +754,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectedKatText = katInput.options?.[katInput.selectedIndex]?.textContent?.trim() || "";
 
         const payload = {
-          nama_kuliner: nama,
           nama_tempat: nama,
           deskripsi: deskripsi,
           id_kategori: kategori,
@@ -795,7 +794,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const updatedRecord = {
-          nama_kuliner: nama,
           nama_tempat: nama,
           deskripsi,
           id_kategori: kategori,

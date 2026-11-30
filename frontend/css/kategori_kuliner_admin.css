@@ -3,7 +3,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Poppins', sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+  font-family: sans-serif;
 }
 
 body {
@@ -523,46 +523,48 @@ td:nth-child(3) { text-align: center !important; }
 
   .category-page-back {
     display: inline-grid;
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
     place-items: center;
     border-radius: 50%;
     background: #001b7d;
     color: #fff;
-    font-size: 12px;
+    font-size: 13px;
     text-decoration: none;
   }
 
   #adminApp .dashboard-content .content-header-flex h2 {
     margin: 0;
     color: #111;
-    font-size: 9px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
     white-space: nowrap;
   }
 
   #btnAddKategori {
-    min-height: 15px;
-    gap: 2px;
-    padding: 3px 4px;
-    border-radius: 2px;
+    min-height: 22px;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 4px;
     box-shadow: none;
-    font-size: 6px;
+    font-size: 10px;
     white-space: nowrap;
   }
 
   #btnAddKategori iconify-icon {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   #tableCardContainer {
-    border-radius: 3px;
+    border-radius: 10px 10px 4px 4px;
     box-shadow: none;
+    overflow: visible;
+    border-top: none;
   }
 
   #tableCardContainer .table-wrapper {
-    overflow: hidden;
+    overflow: visible;
   }
 
   #tableCardContainer table {
@@ -573,10 +575,30 @@ td:nth-child(3) { text-align: center !important; }
 
   #tableCardContainer th,
   #tableCardContainer td {
-    overflow-wrap: anywhere;
-    padding: 3px 2px !important;
-    font-size: 7px !important;
-    line-height: 1.15;
+    overflow-wrap: break-word;
+    word-break: normal;
+    padding: 6px 4px !important;
+    font-size: 10px !important;
+    line-height: 1.25;
+  }
+
+  #tableCardContainer th {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    font-weight: 600 !important;
+  }
+
+  #tableCardContainer thead th:first-child {
+    border-top-left-radius: 10px;
+  }
+
+  #tableCardContainer thead th:last-child {
+    border-top-right-radius: 10px;
+  }
+
+  #tableCardContainer td:nth-child(1) {
+    font-weight: 600 !important;
+    color: #0f172a !important;
   }
 
   #tableCardContainer th:nth-child(1),
@@ -586,43 +608,48 @@ td:nth-child(3) { text-align: center !important; }
 
   #tableCardContainer th:nth-child(2),
   #tableCardContainer td:nth-child(2) {
-    width: 34%;
+    width: 31%;
   }
 
   #tableCardContainer th:nth-child(3),
   #tableCardContainer td:nth-child(3) {
-    width: 29%;
+    width: 28%;
     text-align: center;
   }
 
   #tableCardContainer th:nth-child(4),
   #tableCardContainer td:nth-child(4) {
-    width: 27% !important;
+    width: 31% !important;
   }
 
   .action-buttons {
-    flex-direction: row !important;
-    gap: 3px !important;
+    flex-direction: column !important;
+    gap: 4px !important;
   }
 
   .btn-action {
-    width: 16px !important;
-    height: 14px;
-    min-height: 14px;
-    justify-content: center !important;
-    gap: 0 !important;
-    padding: 1px !important;
-    font-size: 0 !important;
+    width: 100% !important;
+    max-width: 78px;
+    height: auto;
+    min-height: 18px;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    padding: 2px 6px 2px 2px !important;
+    border-radius: 14px !important;
+    font-size: 9px !important;
+    font-weight: 500 !important;
+    white-space: nowrap;
   }
 
   .btn-action iconify-icon {
-    padding: 2px !important;
-    font-size: 7px !important;
+    flex: 0 0 auto;
+    padding: 2.5px !important;
+    font-size: 8px !important;
   }
 
   .table-status-msg {
     padding: 16px 8px;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .category-empty-mobile {
@@ -649,15 +676,15 @@ td:nth-child(3) { text-align: center !important; }
 
   .category-empty-mobile h3 {
     margin: 0;
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 500;
   }
 
   .category-empty-mobile p {
-    max-width: 180px;
+    max-width: 220px;
     margin: 0;
     color: #444;
-    font-size: 5px;
+    font-size: 9px;
     line-height: 1.35;
   }
 
@@ -682,14 +709,14 @@ td:nth-child(3) { text-align: center !important; }
 
   .offline-title {
     margin: 0;
-    font-size: 7px;
+    font-size: 11px;
     font-weight: 500;
   }
 
   .offline-desc {
-    max-width: 190px;
+    max-width: 220px;
     margin: 0 0 4px;
-    font-size: 5px;
+    font-size: 9px;
     line-height: 1.35;
   }
 
@@ -698,12 +725,12 @@ td:nth-child(3) { text-align: center !important; }
     gap: 3px;
     padding: 3px 8px;
     border-radius: 2px;
-    font-size: 6px;
+    font-size: 9px;
     font-weight: 500;
   }
 
   .btn-reload-figma iconify-icon {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .modal-overlay,
@@ -722,7 +749,7 @@ td:nth-child(3) { text-align: center !important; }
 
   .modal-dialog h3 {
     margin-bottom: 8px !important;
-    font-size: 9px !important;
+    font-size: 12px !important;
   }
 
   .form-group {
@@ -731,23 +758,23 @@ td:nth-child(3) { text-align: center !important; }
 
   .form-group label {
     margin-bottom: 4px !important;
-    font-size: 7px !important;
+    font-size: 10px !important;
   }
 
   .form-group input {
     min-height: 22px;
     padding: 4px 8px !important;
-    font-size: 7px !important;
+    font-size: 10px !important;
   }
 
   .form-alert-banner {
     gap: 3px !important;
     margin-top: 4px !important;
-    font-size: 6px !important;
+    font-size: 9px !important;
   }
 
   .form-alert-banner iconify-icon {
-    font-size: 8px !important;
+    font-size: 10px !important;
   }
 
   .modal-actions {
@@ -760,7 +787,7 @@ td:nth-child(3) { text-align: center !important; }
     min-height: 17px;
     padding: 3px 8px !important;
     border-radius: 2px !important;
-    font-size: 6px !important;
+    font-size: 9px !important;
   }
 
   .success-modal-dialog,
@@ -795,12 +822,12 @@ td:nth-child(3) { text-align: center !important; }
 
   .success-modal-dialog h3,
   .error-modal-dialog h3 {
-    font-size: 8px !important;
+    font-size: 11px !important;
     line-height: 1.25;
   }
 
   .error-modal-dialog p {
-    font-size: 6px !important;
+    font-size: 9px !important;
     line-height: 1.3;
   }
 
@@ -808,7 +835,7 @@ td:nth-child(3) { text-align: center !important; }
   .btn-error-retry {
     margin-top: auto !important;
     padding: 1px 3px !important;
-    font-size: 7px !important;
+    font-size: 10px !important;
   }
 
   .delete-confirm-dialog {
@@ -831,13 +858,13 @@ td:nth-child(3) { text-align: center !important; }
 
   .delete-confirm-dialog h3 {
     margin: 0 !important;
-    font-size: 8px !important;
+    font-size: 11px !important;
   }
 
   .delete-confirm-dialog p,
   #categoryInUseModal p {
     margin: 0 !important;
-    font-size: 6px !important;
+    font-size: 9px !important;
     line-height: 1.35 !important;
   }
 
@@ -872,13 +899,13 @@ td:nth-child(3) { text-align: center !important; }
   }
 
   #categoryInUseModal .success-modal-dialog h3 {
-    font-size: 8px !important;
+    font-size: 11px !important;
     line-height: 1.25;
   }
 
   #categoryInUseModal .btn-success-ok {
     margin-top: auto !important;
     padding: 1px 3px !important;
-    font-size: 7px !important;
+    font-size: 10px !important;
   }
 }

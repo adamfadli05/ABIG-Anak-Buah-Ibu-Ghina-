@@ -521,7 +521,7 @@
       }
 
       async function fetchTempatDanKulinerCached(forceRefresh = false) {
-        if (!forceRefresh && Array.isArray(window.cachedTempat) && Array.isArray(window.cachedKuliner)) {
+        if (!forceRefresh && Array.isArray(window.cachedTempat) && Array.isArray(window.cachedKuliner) && window._kulinerCacheTime && (Date.now() - window._kulinerCacheTime < 60000)) {
           return {
             tempat: window.cachedTempat,
             kuliner: window.cachedKuliner,
@@ -556,6 +556,7 @@
 
           window.cachedTempat = jsonTempat.data;
           window.cachedKuliner = jsonKuliner.data;
+          window._kulinerCacheTime = Date.now();
 
           return {
             tempat: window.cachedTempat,
@@ -1047,7 +1048,7 @@
       }
 
       // 6. DOMContentLoaded (PENCARIAN DENGAN DEBOUNCE & INISIALISASI)
-      document.addEventListener("DOMContentLoaded", () => {
+     document.addEventListener("DOMContentLoaded", () => {
         const searchInput = document.getElementById("searchInput");
         const modalCloseBtn = document.getElementById("modalCloseBtn");
         let searchDebounceTimer = null;
@@ -1165,8 +1166,23 @@
           });
         }
 
-        loadKuliner();
-        loadKategori();
+        const KULINER_UPDATED_AT_KEY = "mangan_yukk_kuliner_updated_at";
+        const KULINER_LAST_SEEN_UPDATED_KEY = "mangan_yukk_kuliner_seen_updated_at";
+        const latestUpdatedAt = localStorage.getItem(KULINER_UPDATED_AT_KEY);
+        const lastSeenUpdatedAt = sessionStorage.getItem(KULINER_LAST_SEEN_UPDATED_KEY);
+        const shouldForceRefresh = Boolean(latestUpdatedAt && latestUpdatedAt !== lastSeenUpdatedAt);
+
+        if (shouldForceRefresh) {
+          window.cachedTempat = null;
+          window.cachedKuliner = null;
+          window.allKulinerMaster = [];
+          try {
+            sessionStorage.setItem(KULINER_LAST_SEEN_UPDATED_KEY, latestUpdatedAt);
+          } catch (_) {}
+        }
+
+        loadKuliner(shouldForceRefresh);
+        loadKategori(shouldForceRefresh);
         checkGoogleLoginSession();
       });
     </script>
