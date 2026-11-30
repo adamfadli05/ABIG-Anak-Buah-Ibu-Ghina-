@@ -518,9 +518,9 @@ if ($method === 'PUT') {
     $upd_kuliner = pg_query_params(
         $conn,
         'UPDATE kuliner
-         SET nama_kuliner = $1, deskripsi = $2, id_kategori = $3
-         WHERE id_kuliner = $4',
-        [$nama_kuliner, $deskripsi, $id_kategori, $lama['id_kuliner']]
+         SET deskripsi = $1, id_kategori = $2
+         WHERE id_kuliner = $3',
+        [$deskripsi, $id_kategori, $lama['id_kuliner']]
     );
 
     if (!$upd_kuliner) {
