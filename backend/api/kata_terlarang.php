@@ -4,7 +4,7 @@ function getKataTerlarang(): array
 {
     return [
         'anjing', 'anjir', 'anying', 'anj1ng', 'anj!ng', '4nj1ng', '4njing', '4nj!ng',
-        'babi', 'b4bi', 'bab1', 'b4b1',
+        'babi', 'b4bi', 'bab1', 'b4b1', 'babik', 'b4bik', 'bab1k',
         'bangsat', 'b4ngsat', 'bangz4t', 'b4ngs4t',
         'bajingan', 'b4jingan', 'bajing4n', 'b4jing4n',
         'bedebah', 'bed3bah', 'b3debah', 'b3d3bah',
@@ -228,8 +228,11 @@ function mengandungKataTerlarang(string $teks): bool
 
     foreach ($daftarKata as $kata) {
         $kataNormal = normalisasiTeks($kata);
-        // Gunakan word boundary agar tidak salah saring kata normal
-        $pattern = '/\b' . preg_quote($kataNormal, '/') . '\b/u';
+        if (mb_strlen($kataNormal) >= 4) {
+            $pattern = '/\b' . preg_quote($kataNormal, '/') . '\b/u';
+        } else {
+            $pattern = '/' . preg_quote($kataNormal, '/') . '/u';
+        }
         if (preg_match($pattern, $teksNormal)) {
             return true;
         }
@@ -241,13 +244,17 @@ function mengandungKataTerlarang(string $teks): bool
 function sensorKataTerlarang(string $teks): string
 {
     $daftarKata = getKataTerlarang();
-    // Kerja di teks ternormalisasi agar leet-speak (4nj1ng, dll) ikut tertangkap
     $teksNormal = normalisasiTeks($teks);
 
     foreach ($daftarKata as $kata) {
         $kataNormal = normalisasiTeks($kata);
-        // Gunakan word boundary — di teks ternormalisasi semua sudah huruf/spasi
-        $pattern = '/\b' . preg_quote($kataNormal, '/') . '\b/u';
+        // Pakai word boundary hanya untuk kata >= 4 huruf
+        // untuk kata pendek (tai, cok, dll) pakai tanpa boundary
+        if (mb_strlen($kataNormal) >= 4) {
+            $pattern = '/\b' . preg_quote($kataNormal, '/') . '\b/u';
+        } else {
+            $pattern = '/' . preg_quote($kataNormal, '/') . '/u';
+        }
         $teksNormal = preg_replace_callback($pattern, function ($matches) {
             return str_repeat('*', mb_strlen($matches[0]));
         }, $teksNormal);
