@@ -440,11 +440,18 @@ if ($method === 'PUT') {
     $longitude    = trim((string)($body['longitude'] ?? $lama['longitude']));
     $harga        = trim((string)($body['harga']     ?? $lama['harga']));
 
-    if (array_key_exists('jam_operasional', $body) && $body['jam_operasional'] !== '' && $body['jam_operasional'] !== null) {
-        $parts     = explode('-', $body['jam_operasional'], 2);
-        $jam_buka  = trim($parts[0] ?? '') ?: null;
-        $jam_tutup = trim($parts[1] ?? '') ?: null;
+    if (array_key_exists('jam_operasional', $body)) {
+        if ($body['jam_operasional'] !== '' && $body['jam_operasional'] !== null) {
+            $parts     = explode('-', $body['jam_operasional'], 2);
+            $jam_buka  = trim($parts[0] ?? '') ?: null;
+            $jam_tutup = trim($parts[1] ?? '') ?: null;
+        } else {
+            // Kalau dikirim tapi kosong/null = user sengaja hapus jam
+            $jam_buka  = null;
+            $jam_tutup = null;
+        }
     } else {
+        // Kalau tidak dikirim sama sekali = fallback ke nilai lama
         $jam_buka  = $lama['jam_buka'];
         $jam_tutup = $lama['jam_tutup'];
     }
