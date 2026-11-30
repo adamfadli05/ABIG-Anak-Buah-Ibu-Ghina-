@@ -266,7 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setPhotoError("");
     hideBanner();
     document.getElementById("editIdKuliner").value = kulinerId;
-    document.getElementById("editNamaKuliner").value = item.nama_kuliner || item.name || item.nama || "";
+    document.getElementById("editNamaKuliner").value = item.nama_tempat || item.nama_kuliner || item.name || item.nama || "";
     document.getElementById("editLatitude").value = item.latitude || item.lat || "";
     document.getElementById("editHarga").value = formatHargaInput(item.harga ?? item.price ?? "");
     document.getElementById("editLongitude").value = item.longitude || item.lng || item.lon || "";
@@ -307,52 +307,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function checkAdminAccessSilent() {
-    const rawRole = localStorage.getItem("role");
-    if (rawRole === "admin") {
-      if (adminApp) adminApp.hidden = false;
-      if (authState) authState.hidden = true;
-      await initEditPage();
+    if (localStorage.getItem("role") !== "admin") {
+      window.location.replace("login.html");
       return;
     }
 
-    if (!navigator.onLine) {
-      if (adminApp) adminApp.hidden = false;
-      if (authState) authState.hidden = true;
-      showConnectionLostView();
-      return;
-    }
-
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/me.php`, {
-        credentials: "include",
-        headers: { Accept: "application/json" },
-      });
-      const result = await response.json();
-
-      if (!response.ok || !result.status || result.role !== "admin") {
-        localStorage.removeItem("user");
-        localStorage.removeItem("role");
-        localStorage.removeItem("admin_logged_in");
-        window.location.replace("index.html");
-        return;
-      }
-
-      localStorage.setItem("user", JSON.stringify(result.data || {}));
-      localStorage.setItem("role", result.role);
-
-      if (adminApp) adminApp.hidden = false;
-      if (authState) authState.hidden = true;
-      await initEditPage();
-    } catch (error) {
-      console.error("Gagal memeriksa sesi admin:", error);
-      if (!navigator.onLine || error instanceof TypeError) {
-        if (adminApp) adminApp.hidden = false;
-        if (authState) authState.hidden = true;
-        showConnectionLostView();
-      } else {
-        window.location.replace("index.html");
-      }
-    }
+    if (adminApp) adminApp.hidden = false;
+    if (authState) authState.hidden = true;
+    await initEditPage();
   }
 
   async function fetchKategoriOptions(selectedCategoryId = "") {
@@ -750,7 +712,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const jamBukaVal = document.getElementById("editJamBuka")?.value || "";
         const jamTutupVal = document.getElementById("editJamTutup")?.value || "";
-        const jamOperasionalVal = jamBukaVal && jamTutupVal ? `${jamBukaVal} - ${jamTutupVal}` : null;
+        const jamOperasionalVal = `${jamBukaVal} - ${jamTutupVal}`;
+        const jamOperasionalCacheVal = jamBukaVal || jamTutupVal ? jamOperasionalVal : null;
         const selectedKatText = katInput.options?.[katInput.selectedIndex]?.textContent?.trim() || "";
 
         const payload = {
@@ -762,7 +725,7 @@ document.addEventListener("DOMContentLoaded", () => {
           longitude: longitudeVal,
           harga: parsedHarga,
           jam_operasional: jamOperasionalVal,
-          no_telepon: document.getElementById("editNoTelepon").value.trim() || null,
+          no_telepon: document.getElementById("editNoTelepon").value.trim(),
           photo_url: finalPhotoUrl || null,
           foto: finalPhotoUrl || null,
         };
@@ -802,8 +765,8 @@ document.addEventListener("DOMContentLoaded", () => {
           latitude: latitudeVal,
           longitude: longitudeVal,
           harga: parsedHarga,
-          jam_operasional: jamOperasionalVal,
-          no_telepon: payload.no_telepon,
+          jam_operasional: jamOperasionalCacheVal,
+          no_telepon: payload.no_telepon || null,
           photo_url: finalPhotoUrl || null,
           foto: finalPhotoUrl || null,
         };

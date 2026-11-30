@@ -1,3 +1,4 @@
+
 (() => {
   const API_BASE_URL = window.BASE_URL || window.location.origin;
   const adminApp = document.getElementById("adminApp");
@@ -57,18 +58,6 @@
           _cachedAt: Date.now(),
         })
       );
-    } catch (_) {}
-  }
-
-  function setStorageItemSafe(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch (_) {}
-  }
-
-  function removeStorageItemSafe(key) {
-    try {
-      localStorage.removeItem(key);
     } catch (_) {}
   }
 
@@ -179,8 +168,13 @@
     });
   }
 
-  // --- CEK AKSES ADMIN SECARA SENYAP (SILENT CHECK) TANPA LOADING SCREEN ---
+  // The backend middleware verifies the session on each protected API request.
   async function checkAdminAccess() {
+    if (localStorage.getItem("role") !== "admin") {
+      window.location.replace("login.html");
+      return;
+    }
+
     if (authState) authState.hidden = true;
     if (adminApp) adminApp.hidden = false;
     if (!navigator.onLine) {
@@ -200,37 +194,6 @@
     }
 
     loadDashboardSummary(cached);
-
-    try {
-      const result = await getJson(`${API_BASE_URL}/api/me.php`);
-
-      if (!result.status || !result.role) {
-        throw new Error(result.message || "Status akun tidak dapat diverifikasi.");
-      }
-
-      if (result.role !== "admin") {
-        removeStorageItemSafe("user");
-        setStorageItemSafe("role", result.role);
-        window.location.replace("index.html");
-        return;
-      }
-
-      setStorageItemSafe("user", JSON.stringify(result.data || {}));
-      setStorageItemSafe("role", result.role);
-    } catch (error) {
-      if (error.status === 401) {
-        removeStorageItemSafe("user");
-        removeStorageItemSafe("role");
-        const returnTo = encodeURIComponent("Dashboard_Admin.html");
-        window.location.replace(`login.html?returnTo=${returnTo}`);
-        return;
-      }
-      if (error.isServerError || (error.status && error.status >= 500)) {
-        console.warn("Endpoint me.php mengembalikan error server (5xx), mempertahankan tampilan dashboard:", error);
-      } else {
-        console.error("Validasi sesi senyap gagal:", error);
-      }
-    }
   }
 
   function getCount(value) {
