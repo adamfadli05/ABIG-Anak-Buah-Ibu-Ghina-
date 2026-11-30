@@ -2,12 +2,12 @@
 /**
  * API Kuliner Admin
  *
- * GET    /api/admin/kuliner.php              — daftar semua kuliner
- * GET    /api/admin/kuliner.php?q=...        — pencarian berdasarkan nama kuliner
- * GET    /api/admin/kuliner.php?id=...       — detail kuliner berdasarkan id_tempat
- * POST   /api/admin/kuliner.php              — tambah kuliner baru (JSON)
- * PUT    /api/admin/kuliner.php?id=...       — ubah kuliner berdasarkan id_tempat (JSON)
- * DELETE /api/admin/kuliner.php?id=...       — hapus kuliner berdasarkan id_tempat
+ * GET    /api/admin/kuliner.php              â€” daftar semua kuliner
+ * GET    /api/admin/kuliner.php?q=...        â€” pencarian berdasarkan nama kuliner
+ * GET    /api/admin/kuliner.php?id=...       â€” detail kuliner berdasarkan id_tempat
+ * POST   /api/admin/kuliner.php              â€” tambah kuliner baru (JSON)
+ * PUT    /api/admin/kuliner.php?id=...       â€” ubah kuliner berdasarkan id_tempat (JSON)
+ * DELETE /api/admin/kuliner.php?id=...       â€” hapus kuliner berdasarkan id_tempat
  */
 
 require_once __DIR__ . '/../../env.php';
@@ -27,7 +27,7 @@ requireAdmin();
 $method = $_SERVER['REQUEST_METHOD'];
 
 // =============================================================================
-// GET — Daftar / Pencarian / Detail
+// GET â€” Daftar / Pencarian / Detail
 // =============================================================================
 if ($method === 'GET') {
 
@@ -248,7 +248,7 @@ if ($method === 'GET') {
 }
 
 // =============================================================================
-// POST — Tambah kuliner baru
+// POST â€” Tambah kuliner baru
 // =============================================================================
 if ($method === 'POST') {
 
@@ -392,7 +392,7 @@ if ($method === 'POST') {
 }
 
 // =============================================================================
-// PUT — Ubah kuliner berdasarkan id_tempat
+// PUT â€” Ubah kuliner berdasarkan id_tempat
 // =============================================================================
 if ($method === 'PUT') {
 
@@ -574,7 +574,7 @@ if ($method === 'PUT') {
 }
 
 // =============================================================================
-// DELETE — Hapus kuliner berdasarkan id_tempat (hard delete)
+// DELETE â€” Hapus kuliner berdasarkan id_tempat (hard delete)
 // =============================================================================
 if ($method === 'DELETE') {
 
@@ -661,3 +661,4 @@ if ($method === 'DELETE') {
 // =============================================================================
 http_response_code(405);
 echo json_encode(["status" => false, "message" => "Method tidak diizinkan"]);
+// end
