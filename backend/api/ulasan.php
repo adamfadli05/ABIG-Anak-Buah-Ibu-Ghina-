@@ -247,15 +247,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // Minimal salah satu harus diisi
-    if ($rating === null && ($komentar === null || $komentar === '')) {
+    // Rating wajib diisi
+    if ($rating === null) {
         http_response_code(400);
         echo json_encode([
             "status"  => false,
-            "message" => "Rating atau komentar harus diisi"
+            "message" => "Rating wajib diisi"
         ]);
         exit;
     }
+
+    // Kalau ada komentar, rating sudah pasti ada (validasi di atas)
 
     // Validasi rating jika diisi
     if ($rating !== null && ($rating < 1 || $rating > 5)) {
@@ -455,6 +457,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
     $ulasan_lama   = pg_fetch_assoc($cek);
     $rating_baru   = $rating ?? $ulasan_lama['rating'];
     $komentar_baru = ($komentar !== null && $komentar !== '') ? $komentar : $ulasan_lama['komentar'];
+
+    // Rating wajib ada — tidak boleh null setelah fallback
+    if ($rating_baru === null) {
+        http_response_code(400);
+        echo json_encode(["status" => false, "message" => "Rating wajib diisi"]);
+        exit;
+    }
     
     // Sensor kata terlarang pada komentar baru
     if ($komentar_baru !== null && $komentar_baru !== '') {

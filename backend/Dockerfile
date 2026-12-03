@@ -30,8 +30,12 @@ RUN composer dump-autoload --optimize
 # Izin folder
 RUN chown -R www-data:www-data /var/www/html
 
-# Enable Apache mod_rewrite
-RUN a2enmod rewrite
+# Enable Apache mod_rewrite dan mod_setenvif (untuk filter log)
+RUN a2enmod rewrite setenvif
+
+# Load konfigurasi log yang rapih
+COPY apache-log.conf /etc/apache2/conf-available/mangan-log.conf
+RUN a2enconf mangan-log
 
 # Expose port
 EXPOSE 80
