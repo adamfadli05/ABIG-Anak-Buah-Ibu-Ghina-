@@ -752,7 +752,9 @@
           if (detailContent) detailContent.hidden = false;
           if (errorState) errorState.style.display = "none";
 
-          document.getElementById("foodName").textContent = data.nama_kuliner || data.nama_tempat || "Kuliner";
+          // Sesuaikan nama tempat/kuliner dengan input admin (prioritas nama_tempat)
+          const adminName = String(data.nama_tempat ?? data.nama_kuliner ?? "").trim();
+          document.getElementById("foodName").textContent = adminName || "Kuliner";
           document.getElementById("foodDescription").textContent = data.deskripsi || "Deskripsi belum tersedia.";
 
           const fotoPath = data.foto || data.foto_kuliner || data.foto_tempat || "";
@@ -771,10 +773,19 @@
           document.getElementById("foodPrice").textContent = formattedPrice;
 
           document.getElementById("foodAddress").textContent = data.alamat || "Alamat tidak tersedia";
-          if (data.jam_buka && data.jam_tutup) {
-            document.getElementById("foodHours").textContent = `${data.jam_buka.substring(0, 5)} - ${data.jam_tutup.substring(0, 5)}`;
+
+          // Sesuaikan jam operasional dengan input admin (jika kosong/null, tidak diisi jam default)
+          const rawJamBuka = data.jam_buka != null ? String(data.jam_buka).trim() : "";
+          const rawJamTutup = data.jam_tutup != null ? String(data.jam_tutup).trim() : "";
+          const isValidTime = (val) => val !== "" && val.toLowerCase() !== "null" && val !== "-";
+          if (isValidTime(rawJamBuka) && isValidTime(rawJamTutup)) {
+            document.getElementById("foodHours").textContent = `${rawJamBuka.substring(0, 5)} - ${rawJamTutup.substring(0, 5)}`;
+          } else if (isValidTime(rawJamBuka)) {
+            document.getElementById("foodHours").textContent = rawJamBuka.substring(0, 5);
+          } else if (isValidTime(rawJamTutup)) {
+            document.getElementById("foodHours").textContent = rawJamTutup.substring(0, 5);
           } else {
-            document.getElementById("foodHours").textContent = "08.00 - 20.00";
+            document.getElementById("foodHours").textContent = "-";
           }
 
           if (data.no_telepon && data.no_telepon !== "null" && data.no_telepon !== "") {

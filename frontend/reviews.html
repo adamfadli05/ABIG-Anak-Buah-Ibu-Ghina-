@@ -499,40 +499,44 @@
         opacity: 0.6;
       }
 
-      /* Gaya pesan kosong / koneksi terputus disamakan dengan saved.html */
+      /* Gaya pesan kosong / gagal / koneksi terputus disamakan desktop & mobile */
       .reviews-state {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
         width: 100%;
-        margin-top: 40px;
-        padding: 0 16px;
+        margin-top: 24px;
+        padding: 0 12px;
         text-align: center;
         font-family: "Inter", sans-serif;
       }
 
-      .reviews-empty-icon {
+      .reviews-empty-icon,
+      .reviews-error-icon {
         display: block;
-        width: 48px;
-        height: 48px;
-        margin: 0 auto 12px;
-        color: #888;
-        font-size: 48px;
+        width: 36px;
+        height: 36px;
+        margin: 0 auto;
+        color: #8a8a8a;
+        font-size: 36px;
       }
 
-      .reviews-empty-title {
-        margin: 12px 0 8px;
+      .reviews-empty-title,
+      .reviews-error-title {
+        display: block;
+        margin: 10px 0 6px;
         color: #111;
-        font-size: 20px;
-        font-weight: 600;
+        font-size: 16px;
+        font-weight: 500;
       }
 
       .reviews-empty-copy {
+        max-width: 280px;
         margin: 0;
         color: #000000;
-        font-size: 14px;
-        line-height: 17px;
+        font-size: 12px;
+        line-height: 1.45;
         font-weight: 400;
       }
 
@@ -543,8 +547,8 @@
         background: transparent;
         color: #001b7d;
         font-family: "Inter", sans-serif;
-        font-size: 14px;
-        line-height: 17px;
+        font-size: inherit;
+        line-height: inherit;
         font-weight: 400;
         text-decoration: underline;
         cursor: pointer;
@@ -560,9 +564,8 @@
         outline-offset: 2px;
       }
 
-      .reviews-error-icon,
-      .reviews-error-title {
-        display: none;
+      .reviews-error-reason {
+        display: inline;
       }
 
       .reviews-error-mobile-prefix {
@@ -741,38 +744,21 @@
 
         .reviews-empty-icon,
         .reviews-error-icon {
-          display: block;
           width: 30px;
           height: 30px;
-          margin: 0 auto;
-          color: #8a8a8a;
           font-size: 30px;
         }
 
         .reviews-empty-title,
         .reviews-error-title {
           margin: 10px 0 5px;
-          color: #111;
           font-size: 14px;
-          font-weight: 500;
-        }
-
-        .reviews-error-title {
-          display: block;
         }
 
         .reviews-empty-copy {
           max-width: 190px;
-          margin: 0;
-          color: #000;
           font-size: 8px;
           line-height: 1.35;
-        }
-
-        .reviews-retry {
-          color: #001b7d;
-          font-size: inherit;
-          line-height: inherit;
         }
 
         .reviews-error-reason {

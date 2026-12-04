@@ -51,24 +51,59 @@
         position: relative !important;
       }
 
-      /* TAMPILAN PESAN KOSONG / ERROR */
+      /* TAMPILAN PESAN KOSONG / ERROR (DISAMAKAN DENGAN MOBILE) */
       .state-container {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
         width: 100%;
-        margin-top: 40px;
+        gap: 16px;
+        margin-top: 24px;
         text-align: center;
         font-family: "Inter", sans-serif;
       }
 
+      .saved-state-icon {
+        display: block;
+        color: #858585;
+        flex: 0 0 auto;
+      }
+
+      .empty-state-icon {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 40px !important;
+      }
+
+      .error-state-icon {
+        width: 50px !important;
+        height: 50px !important;
+        font-size: 50px !important;
+      }
+
+      .empty-state-copy {
+        display: grid;
+        justify-items: center;
+        gap: 2px;
+      }
+
       .state-text {
+        max-width: 280px;
         font-style: normal;
         font-weight: 400;
-        font-size: 14px;
+        font-size: 12px;
         line-height: 17px;
         color: #000000;
+      }
+
+      .state-description {
+        display: block;
+        max-width: 280px;
+        margin: 0;
+        color: #34343a;
+        font-size: 11px;
+        line-height: 15px;
       }
 
       .state-retry-btn {
@@ -77,8 +112,8 @@
         font-family: "Inter", sans-serif;
         font-style: normal;
         font-weight: 400;
-        font-size: 14px;
-        line-height: 17px;
+        font-size: inherit;
+        line-height: inherit;
         color: #001b7d;
         cursor: pointer;
         padding: 0;
@@ -91,16 +126,14 @@
       }
 
       .mobile-state-break {
-        display: none;
+        display: inline;
       }
 
       .saved-page-heading {
         display: contents;
       }
 
-      .saved-page-back,
-      .saved-state-icon,
-      .state-description {
+      .saved-page-back {
         display: none;
       }
 
@@ -358,59 +391,6 @@
 
         .food-meta > div iconify-icon {
           font-size: 14px !important;
-        }
-
-        .state-container {
-          gap: 16px;
-          margin-top: 24px;
-        }
-
-        .saved-state-icon {
-          display: block;
-          color: #858585;
-          flex: 0 0 auto;
-        }
-
-        .empty-state-icon {
-          width: 40px !important;
-          height: 40px !important;
-          font-size: 40px !important;
-        }
-
-        .error-state-icon {
-          width: 50px !important;
-          height: 50px !important;
-          font-size: 50px !important;
-        }
-
-        .state-text {
-          max-width: 280px;
-          font-size: 12px;
-          line-height: 17px;
-        }
-
-        .empty-state-copy {
-          display: grid;
-          justify-items: center;
-          gap: 2px;
-        }
-
-        .state-description {
-          display: block;
-          max-width: 280px;
-          margin: 0;
-          color: #34343a;
-          font-size: 11px;
-          line-height: 15px;
-        }
-
-        .state-retry-btn {
-          font-size: inherit;
-          line-height: inherit;
-        }
-
-        .mobile-state-break {
-          display: inline;
         }
       }
     </style>
