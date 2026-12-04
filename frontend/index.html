@@ -1,439 +1,483 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="theme-color" content="#001b7d" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mangan Yukkk | Kuliner Khas Cirebon</title>
 
-    <!-- CSS Utama -->
-    <link rel="stylesheet" href="css/style.css?v=responsive-home-1" />
-    <link rel="stylesheet" href="css/responsive.css?v=4" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#001b7d" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangan Yukkk | Kuliner Khas Cirebon</title>
 
-    <style>
-      .map-banner {
-        width: 100%;
-        margin-bottom: 20px;
-      }
-      #map {
-        width: 100% !important;
-        height: 100% !important;
-        min-height: 180px;
-        margin: 0 !important;
-        border-radius: inherit !important;
-        background-color: #e0e0e0;
-      }
-      .map-error-box {
-        width: 100%;
-        height: 100%;
-        min-height: 180px;
-        background-color: #d9d9d9;
-        border: 2.5px solid #0052cc;
-        border-radius: 16px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        box-sizing: border-box;
-      }
-      .map-error-title {
-        color: #0b1a50;
-        font-weight: 700;
-        font-size: 15px;
-        margin-bottom: 6px;
-      }
-      .map-error-btn {
-        background: transparent;
-        border: none;
-        color: #7a7a7a;
-        font-size: 13px;
-        text-decoration: underline;
-        cursor: pointer;
-        padding: 0;
-      }
-      .offline-empty-state {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        width: 100%;
-        padding: 40px 16px;
-        box-sizing: border-box;
-        font-family: "Inter", sans-serif;
-      }
-      .offline-empty-icon {
-        width: 64px;
-        height: 64px;
-        margin-bottom: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .offline-empty-title {
-        margin: 0 0 6px 0;
-        color: #111111;
-        font-size: 20px;
-        font-weight: 500;
-        line-height: 1.3;
-      }
-      .offline-empty-subtitle {
-        margin: 0 0 18px 0;
-        color: #666666;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 1.4;
-      }
-      .offline-retry-btn {
-        background-color: #001b7d;
-        color: #ffffff;
-        border: none;
-        border-radius: 8px;
-        font-family: "Inter", sans-serif;
-        font-size: 14px;
-        font-weight: 700;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        cursor: pointer;
-        padding: 10px 22px;
-        transition: opacity 0.2s ease;
-      }
-      .offline-retry-btn:hover {
-        opacity: 0.9;
-      }
-      #responseModal {
-        display: none;
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        background: rgba(0, 0, 0, 0.4) !important;
-        z-index: 2147483647 !important;
-        justify-content: center !important;
-        align-items: center !important;
-      }
-      #responseModal.show {
-        display: flex !important;
-      }
-      #responseModal .modal-card-custom {
-        background: #ffffff !important;
-        width: 339px !important;
-        height: 185px !important;
-        border-radius: 20px !important;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        padding: 24px 24px 16px 24px !important;
-        box-sizing: border-box !important;
-        overflow: hidden !important;
-      }
-      #responseModal .modal-text {
-        font-family: "Inter", sans-serif !important;
-        font-size: 16px !important;
-        font-weight: 400 !important;
-        text-align: center !important;
-        color: #001b7d !important;
-        margin: 12px 0 16px 0 !important;
-      }
-      .modal-actions-custom {
-        width: 100%;
-        display: flex !important;
-        justify-content: flex-end !important;
-      }
-      #modalCloseBtn {
-        background: none !important;
-        border: none !important;
-        color: #001b7d !important;
-        font-family: "Inter", sans-serif !important;
-        font-size: 14px !important;
-        font-weight: 400 !important;
-        text-decoration: underline !important;
-        cursor: pointer !important;
+  <!-- CSS Utama -->
+  <link rel="stylesheet" href="css/style.css?v=responsive-home-1" />
+  <link rel="stylesheet" href="css/responsive.css?v=4" />
+
+  <style>
+    .map-banner {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    #map {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 180px;
+      margin: 0 !important;
+      border-radius: inherit !important;
+      background-color: #e0e0e0;
+    }
+
+    .map-error-box {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      background-color: #d9d9d9;
+      border: 2.5px solid #0052cc;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .map-error-title {
+      color: #0b1a50;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .map-error-btn {
+      background: transparent;
+      border: none;
+      color: #7a7a7a;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .offline-empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      padding: 40px 16px;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    .offline-empty-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .offline-empty-title {
+      margin: 0 0 6px 0;
+      color: #111111;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .offline-empty-subtitle {
+      margin: 0 0 18px 0;
+      color: #666666;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .offline-retry-btn {
+      background-color: #001b7d;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 10px 22px;
+      transition: opacity 0.2s ease;
+    }
+
+    .offline-retry-btn:hover {
+      opacity: 0.9;
+    }
+
+    #responseModal {
+      display: none;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background: rgba(0, 0, 0, 0.4) !important;
+      z-index: 2147483647 !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+
+    #responseModal.show {
+      display: flex !important;
+    }
+
+    #responseModal .modal-card-custom {
+      background: #ffffff !important;
+      width: 339px !important;
+      height: 185px !important;
+      border-radius: 20px !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 24px 24px 16px 24px !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+
+    #responseModal .modal-text {
+      font-family: "Inter", sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 400 !important;
+      text-align: center !important;
+      color: #001b7d !important;
+      margin: 12px 0 16px 0 !important;
+    }
+
+    .modal-actions-custom {
+      width: 100%;
+      display: flex !important;
+      justify-content: flex-end !important;
+    }
+
+    #modalCloseBtn {
+      background: none !important;
+      border: none !important;
+      color: #001b7d !important;
+      font-family: "Inter", sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      text-decoration: underline !important;
+      cursor: pointer !important;
+    }
+
+    /* Styling Tombol Kategori Kustom */
+    .category-btn {
+      background-color: #001b7d !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 6px !important;
+      padding: 8px 16px !important;
+      font-family: "Inter", sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      cursor: pointer !important;
+      transition: opacity 0.2s ease !important;
+    }
+
+    .category-btn:hover {
+      opacity: 0.9 !important;
+    }
+
+    .category-btn.active {
+      background-color: #001b7d !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 2px #001b7d !important;
+      border-radius: 6px !important;
+    }
+
+    /* Styling Pagination Sesuai Detail Kuliner */
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .pagination-arrow {
+      background-color: #ffffff;
+      color: #001b7d;
+      border: 1px solid #001b7d;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pagination-arrow:hover,
+    .pagination-arrow:active {
+      background-color: #001b7d;
+      color: #ffffff;
+    }
+
+    .pagination-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      background-color: #ffffff;
+      color: #001b7d;
+    }
+
+    .pagination-number {
+      background: none;
+      border: none;
+      font-family: "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: all 0.2s ease;
+    }
+
+    .pagination-number:hover {
+      color: #001b7d;
+    }
+
+    .pagination-number.active {
+      color: #001b7d !important;
+      font-weight: 700 !important;
+    }
+
+    /* Kustomisasi Infowindow Google Maps agar Pop-up Gambar Keluar Sempurna */
+    .map-popup-card {
+      width: 180px !important;
+      max-width: 180px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      font-family: "Inter", sans-serif !important;
+    }
+
+    .map-popup-img {
+      width: 100% !important;
+      height: 65px !important;
+      object-fit: cover !important;
+      border-radius: 6px !important;
+      margin-bottom: 4px !important;
+      display: block !important;
+    }
+
+    .map-popup-title {
+      margin: 0 0 2px 0 !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      color: #001b7d !important;
+      line-height: 1.2 !important;
+    }
+
+    .map-popup-menu {
+      margin: 0 0 3px 0 !important;
+      font-size: 9.5px !important;
+      font-weight: 500 !important;
+      color: #333 !important;
+      line-height: 1.1 !important;
+    }
+
+    .map-popup-address {
+      margin: 0 !important;
+      font-size: 8.5px !important;
+      color: #666 !important;
+      line-height: 1.2 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+    }
+
+    @media (max-width: 700px) {
+      .gm-style-iw-c {
+        max-width: 150px !important;
+        padding: 10px !important;
+        border-radius: 14px !important;
       }
 
-      /* Styling Tombol Kategori Kustom */
-      .category-btn {
-        background-color: #001b7d !important;
-        color: #ffffff !important;
-        border: none !important;
-        border-radius: 6px !important;
-        padding: 8px 16px !important;
-        font-family: "Inter", sans-serif !important;
-        font-size: 14px !important;
-        font-weight: 400 !important;
-        cursor: pointer !important;
-        transition: opacity 0.2s ease !important;
-      }
-      .category-btn:hover {
-        opacity: 0.9 !important;
-      }
-      .category-btn.active {
-        background-color: #001b7d !important;
-        color: #ffffff !important;
-        box-shadow: 0 0 0 2px #001b7d !important;
-        border-radius: 6px !important;
-      }
-
-      /* Styling Pagination Sesuai Detail Kuliner */
-      .pagination-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-top: 30px;
-      }
-      .pagination-arrow {
-        background-color: #ffffff;
-        color: #001b7d;
-        border: 1px solid #001b7d;
-        width: 24px;
-        height: 24px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 50%;
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-      .pagination-arrow:hover,
-      .pagination-arrow:active {
-        background-color: #001b7d;
-        color: #ffffff;
-      }
-      .pagination-arrow:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-        background-color: #ffffff;
-        color: #001b7d;
-      }
-      .pagination-number {
-        background: none;
-        border: none;
-        font-family: "Inter", sans-serif;
-        font-size: 16px;
-        font-weight: 500;
-        color: rgba(0, 0, 0, 0.5);
-        cursor: pointer;
-        padding: 2px 4px;
-        transition: all 0.2s ease;
-      }
-      .pagination-number:hover {
-        color: #001b7d;
-      }
-      .pagination-number.active {
-        color: #001b7d !important;
-        font-weight: 700 !important;
-      }
-
-      /* Kustomisasi Infowindow Google Maps agar Pop-up Gambar Keluar Sempurna */
       .map-popup-card {
-        width: 180px !important;
-        max-width: 180px !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-        font-family: "Inter", sans-serif !important;
+        width: 130px !important;
+        max-width: 130px !important;
       }
+
       .map-popup-img {
-        width: 100% !important;
-        height: 65px !important;
-        object-fit: cover !important;
-        border-radius: 6px !important;
-        margin-bottom: 4px !important;
-        display: block !important;
+        height: 52px !important;
+        border-radius: 12px !important;
+        margin-bottom: 5px !important;
       }
+
       .map-popup-title {
-        margin: 0 0 2px 0 !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        color: #001b7d !important;
-        line-height: 1.2 !important;
+        margin-bottom: 3px !important;
+        font-size: 10px !important;
       }
-      .map-popup-menu {
-        margin: 0 0 3px 0 !important;
-        font-size: 9.5px !important;
-        font-weight: 500 !important;
-        color: #333 !important;
-        line-height: 1.1 !important;
-      }
+
       .map-popup-address {
-        margin: 0 !important;
-        font-size: 8.5px !important;
-        color: #666 !important;
+        font-size: 8px !important;
         line-height: 1.2 !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        display: -webkit-box !important;
-        -webkit-line-clamp: 2 !important;
-        -webkit-box-orient: vertical !important;
       }
-      @media (max-width: 700px) {
-        .gm-style-iw-c {
-          max-width: 150px !important;
-          padding: 10px !important;
-          border-radius: 14px !important;
-        }
-        .map-popup-card {
-          width: 130px !important;
-          max-width: 130px !important;
-        }
-        .map-popup-img {
-          height: 52px !important;
-          border-radius: 12px !important;
-          margin-bottom: 5px !important;
-        }
-        .map-popup-title {
-          margin-bottom: 3px !important;
-          font-size: 10px !important;
-        }
-        .map-popup-address {
-          font-size: 8px !important;
-          line-height: 1.2 !important;
-        }
-      }
-      .recommendations-section {
-        margin: 20px 0 28px;
-      }
-      .recommendations-title {
-        margin: 0 0 14px;
-        color: #001b7d;
-        font-size: 20px;
-        font-weight: 600;
-      }
-      .recommendations-status {
-        margin: 0;
-        color: #666;
-        font-size: 14px;
-      }
-      #recommendationsGrid[hidden] {
-        display: none !important;
-      }
-    </style>
+    }
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    .recommendations-section {
+      margin: 20px 0 28px;
+    }
 
-    <!-- Iconify & SweetAlert2 -->
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
-  </head>
-  <body>
-    <!-- Navbar Container -->
-    <div id="navbar-container"></div>
+    .recommendations-title {
+      margin: 0 0 14px;
+      color: #001b7d;
+      font-size: 20px;
+      font-weight: 600;
+    }
 
-    <!-- Modal Pop-up Google Login -->
-    <div id="responseModal" class="modal-overlay" style="display: none">
-      <div class="modal-card-custom">
-        <div id="modalIcon" class="modal-icon-container"></div>
-        <p id="modalMessage" class="modal-text"></p>
-        <div id="modalActions" class="modal-actions-custom">
-          <button type="button" id="modalCloseBtn">Oke</button>
-        </div>
+    .recommendations-status {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    #recommendationsGrid[hidden] {
+      display: none !important;
+    }
+  </style>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Iconify & SweetAlert2 -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+</head>
+
+<body>
+  <!-- Navbar Container -->
+  <div id="navbar-container"></div>
+
+  <!-- Modal Pop-up Google Login -->
+  <div id="responseModal" class="modal-overlay" style="display: none">
+    <div class="modal-card-custom">
+      <div id="modalIcon" class="modal-icon-container"></div>
+      <p id="modalMessage" class="modal-text"></p>
+      <div id="modalActions" class="modal-actions-custom">
+        <button type="button" id="modalCloseBtn">Oke</button>
       </div>
     </div>
+  </div>
 
-    <main class="page-container">
-      <p class="page-caption" style="text-align: center; color: #000000; margin-bottom: 12px">Kuliner Khas Cirebon</p>
+  <main class="page-container">
+    <p class="page-caption" style="text-align: center; color: #000000; margin-bottom: 12px">Kuliner Khas Cirebon</p>
 
-      <!-- Google Maps -->
-      <section class="map-banner" aria-label="Peta kuliner">
-        <div id="map"></div>
-      </section>
+    <!-- Google Maps -->
+    <section class="map-banner" aria-label="Peta kuliner">
+      <div id="map"></div>
+    </section>
 
-      <!-- Pencarian Kuliner -->
-      <section class="search-section" aria-label="Pencarian kuliner">
-        <div class="search-box">
-          <iconify-icon icon="lucide:search" class="search-icon"></iconify-icon>
-          <input type="search" id="searchInput" placeholder="Cari Kuliner" aria-label="Cari kuliner atau tempat" autocomplete="off" />
-        </div>
-      </section>
+    <!-- Pencarian Kuliner -->
+    <section class="search-section" aria-label="Pencarian kuliner">
+      <div class="search-box">
+        <iconify-icon icon="lucide:search" class="search-icon"></iconify-icon>
+        <input type="search" id="searchInput" placeholder="Cari Kuliner" aria-label="Cari kuliner atau tempat"
+          autocomplete="off" />
+      </div>
+    </section>
 
-      <!-- Kategori Kuliner (Diload otomatis dari kategori.php) -->
-      <section class="category-section" aria-label="Kategori makanan">
-        <div class="category-list" id="categoryList">
-          <!-- Tombol kategori akan digenerate secara dinamis dari API -->
-        </div>
-      </section>
+    <!-- Kategori Kuliner (Diload otomatis dari kategori.php) -->
+    <section class="category-section" aria-label="Kategori makanan">
+      <div class="category-list" id="categoryList">
+        <!-- Tombol kategori akan digenerate secara dinamis dari API -->
+      </div>
+    </section>
 
-      <!-- Daftar Kuliner -->
-      <section class="food-grid" id="foodGrid" aria-label="Daftar kuliner">
-        <div id="loadingIndicator" style="display: none; text-align: center; padding: 20px">Loading...</div>
-      </section>
+    <!-- Daftar Kuliner -->
+    <section class="food-grid" id="foodGrid" aria-label="Daftar kuliner">
+      <div id="loadingIndicator" style="display: none; text-align: center; padding: 20px">Loading...</div>
+    </section>
 
-      <!-- Pesan Jika Data Kosong -->
-      <div id="emptyMessage" class="empty-message" style="display: none; text-align: center; padding: 20px; color: #666">Kuliner untuk pencarian atau kategori ini belum tersedia.</div>
+    <!-- Pesan Jika Data Kosong -->
+    <div id="emptyMessage" class="empty-message" style="display: none; text-align: center; padding: 20px; color: #666">
+      Kuliner untuk pencarian atau kategori ini belum tersedia.</div>
 
-      <!-- Navigasi Pagination -->
-      <div id="paginationContainer" class="pagination-container" style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 30px;"></div>
-    </main>
+    <!-- Navigasi Pagination -->
+    <div id="paginationContainer" class="pagination-container"
+      style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 30px;"></div>
+  </main>
 
-    <!-- File JavaScript External -->
-    <script src="js/env.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/navbar.js?v=mobile-nav-1"></script>
+  <!-- File JavaScript External -->
+  <script src="js/env.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/navbar.js?v=mobile-nav-1"></script>
 
-    <script>
-      window.map = null;
-      window.markers = [];
-      window.allKuliner = [];
-      window.allKulinerMaster = [];
-      window.cachedTempat = null;
-      window.cachedKuliner = null;
-      window.cachedKategori = null;
-      window.selectedCategory = "semua";
-      window.currentPage = 1;
-      window.itemsPerPage = 20;
+  <script>
+    window.map = null;
+    window.markers = [];
+    window.allKuliner = [];
+    window.allKulinerMaster = [];
+    window.cachedTempat = null;
+    window.cachedKuliner = null;
+    window.cachedKategori = null;
+    window.selectedCategory = "semua";
+    window.currentPage = 1;
+    window.itemsPerPage = 20;
 
-      let _inflightBundlePromise = null;
-      let _inflightKategoriPromise = null;
-      let _kulinerLoading = false;
-      let _mapInitialized = false;
+    let _inflightBundlePromise = null;
+    let _inflightKategoriPromise = null;
+    let _kulinerLoading = false;
+    let _mapInitialized = false;
 
-      function clearMarkers() {
-        if (Array.isArray(window.markers)) {
-          window.markers.forEach((marker) => {
-            if (marker && typeof marker.setMap === "function") {
-              marker.setMap(null);
-            }
-          });
-        }
-        window.markers = [];
+    function clearMarkers() {
+      if (Array.isArray(window.markers)) {
+        window.markers.forEach((marker) => {
+          if (marker && typeof marker.setMap === "function") {
+            marker.setMap(null);
+          }
+        });
       }
+      window.markers = [];
+    }
 
-      function renderMapErrorUI() {
-        const mapElement = document.getElementById("map");
-        if (!mapElement) return;
+    function renderMapErrorUI() {
+      const mapElement = document.getElementById("map");
+      if (!mapElement) return;
 
-        mapElement.innerHTML = `
+      mapElement.innerHTML = `
           <div class="map-error-box">
             <div class="map-error-title">Peta Gagal Di Muat</div>
             <button type="button" class="map-error-btn" onclick="window.location.reload()">Coba lagi</button>
           </div>
         `;
+    }
+
+    function renderKulinerOfflineUI() {
+      const foodGrid = document.getElementById("foodGrid");
+      const emptyMessage = document.getElementById("emptyMessage");
+      const paginationContainer = document.getElementById("paginationContainer");
+
+      if (foodGrid) {
+        foodGrid.innerHTML = "";
+        foodGrid.style.display = "none";
       }
-
-      function renderKulinerOfflineUI() {
-        const foodGrid = document.getElementById("foodGrid");
-        const emptyMessage = document.getElementById("emptyMessage");
-        const paginationContainer = document.getElementById("paginationContainer");
-
-        if (foodGrid) {
-          foodGrid.innerHTML = "";
-          foodGrid.style.display = "none";
-        }
-        if (paginationContainer) {
-          paginationContainer.innerHTML = "";
-        }
-        if (emptyMessage) {
-          emptyMessage.innerHTML = `
+      if (paginationContainer) {
+        paginationContainer.innerHTML = "";
+      }
+      if (emptyMessage) {
+        emptyMessage.innerHTML = `
             <div class="offline-empty-state">
               <div class="offline-empty-icon" aria-hidden="true">
                 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -451,270 +495,270 @@
               </button>
             </div>
           `;
-          emptyMessage.style.display = "block";
-        }
+        emptyMessage.style.display = "block";
+      }
+    }
+
+    window.showMapError = renderMapErrorUI;
+
+    window.gm_authFailure = function () {
+      renderMapErrorUI();
+    };
+
+    window.addEventListener("offline", () => {
+      renderMapErrorUI();
+      renderKulinerOfflineUI();
+    });
+
+    window.addEventListener("online", () => {
+      _mapInitialized = false;
+      if (typeof window.initMap === "function") {
+        window.initMap();
+      }
+      if (!Array.isArray(window.allKulinerMaster) || window.allKulinerMaster.length === 0) {
+        loadKuliner(true);
+      }
+    });
+
+    window.initMap = function () {
+      if (_mapInitialized && window.map) return;
+      const mapElement = document.getElementById("map");
+      if (!mapElement) return;
+
+      if (!navigator.onLine || !window.google || !window.google.maps) {
+        renderMapErrorUI();
+        return;
       }
 
-      window.showMapError = renderMapErrorUI;
-
-      window.gm_authFailure = function () {
+      try {
+        const cirebon = { lat: -6.732, lng: 108.552 };
+        window.map = new google.maps.Map(mapElement, {
+          zoom: 13,
+          center: cirebon,
+          disableDefaultUI: true,
+          zoomControl: true,
+          streetViewControl: false,
+          fullscreenControl: false,
+          mapTypeControl: false,
+          gestureHandling: "cooperative",
+        });
+        _mapInitialized = true;
+        loadKulinerMarkers();
+      } catch (error) {
+        console.error("Gagal inisialisasi Peta:", error);
         renderMapErrorUI();
-      };
+      }
+    };
 
-      window.addEventListener("offline", () => {
-        renderMapErrorUI();
-        renderKulinerOfflineUI();
-      });
-
-      window.addEventListener("online", () => {
-        _mapInitialized = false;
+    function scheduleMapInit() {
+      if (_mapInitialized) return;
+      const run = () => {
         if (typeof window.initMap === "function") {
           window.initMap();
         }
-        if (!Array.isArray(window.allKulinerMaster) || window.allKulinerMaster.length === 0) {
-          loadKuliner(true);
-        }
-      });
-
-      window.initMap = function () {
-        if (_mapInitialized && window.map) return;
-        const mapElement = document.getElementById("map");
-        if (!mapElement) return;
-
-        if (!navigator.onLine || !window.google || !window.google.maps) {
-          renderMapErrorUI();
-          return;
-        }
-
-        try {
-          const cirebon = { lat: -6.732, lng: 108.552 };
-          window.map = new google.maps.Map(mapElement, {
-            zoom: 13,
-            center: cirebon,
-            disableDefaultUI: true,
-            zoomControl: true,
-            streetViewControl: false,
-            fullscreenControl: false,
-            mapTypeControl: false,
-            gestureHandling: "cooperative",
-          });
-          _mapInitialized = true;
-          loadKulinerMarkers();
-        } catch (error) {
-          console.error("Gagal inisialisasi Peta:", error);
-          renderMapErrorUI();
-        }
       };
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(run, { timeout: 1200 });
+      } else {
+        setTimeout(run, 400);
+      }
+    }
 
-      function scheduleMapInit() {
-        if (_mapInitialized) return;
-        const run = () => {
-          if (typeof window.initMap === "function") {
-            window.initMap();
-          }
+    async function fetchTempatDanKulinerCached(forceRefresh = false) {
+      if (!forceRefresh && Array.isArray(window.cachedTempat) && Array.isArray(window.cachedKuliner) && window._kulinerCacheTime && (Date.now() - window._kulinerCacheTime < 60000)) {
+        return {
+          tempat: window.cachedTempat,
+          kuliner: window.cachedKuliner,
         };
-        if ("requestIdleCallback" in window) {
-          requestIdleCallback(run, { timeout: 1200 });
-        } else {
-          setTimeout(run, 400);
-        }
       }
 
-      async function fetchTempatDanKulinerCached(forceRefresh = false) {
-        if (!forceRefresh && Array.isArray(window.cachedTempat) && Array.isArray(window.cachedKuliner) && window._kulinerCacheTime && (Date.now() - window._kulinerCacheTime < 60000)) {
-          return {
-            tempat: window.cachedTempat,
-            kuliner: window.cachedKuliner,
-          };
-        }
-
-        if (!forceRefresh && _inflightBundlePromise) {
-          return _inflightBundlePromise;
-        }
-
-        _inflightBundlePromise = (async () => {
-          const [resTempat, resKuliner] = await Promise.all([
-            fetch(`${BASE_URL}/api/tempat_kuliner.php`),
-            fetch(`${BASE_URL}/api/kuliner.php`),
-          ]);
-
-          if (!resTempat.ok || !resKuliner.ok) {
-            throw new Error("Gagal mengambil data dari server.");
-          }
-
-          const [jsonTempat, jsonKuliner] = await Promise.all([
-            resTempat.json(),
-            resKuliner.json(),
-          ]);
-
-          if (!jsonTempat.status || !Array.isArray(jsonTempat.data)) {
-            throw new Error("Format data tempat kuliner tidak sesuai.");
-          }
-          if (!jsonKuliner.status || !Array.isArray(jsonKuliner.data)) {
-            throw new Error("Format data kuliner tidak sesuai.");
-          }
-
-          window.cachedTempat = jsonTempat.data;
-          window.cachedKuliner = jsonKuliner.data;
-          window._kulinerCacheTime = Date.now();
-
-          return {
-            tempat: window.cachedTempat,
-            kuliner: window.cachedKuliner,
-          };
-        })().finally(() => {
-          _inflightBundlePromise = null;
-        });
-
+      if (!forceRefresh && _inflightBundlePromise) {
         return _inflightBundlePromise;
       }
 
-      // 1. MARKER LOKASI MAPS (MEMAKAI CACHE DATA YANG SUDAH DI-FETCH)
-      async function loadKulinerMarkers() {
-        if (!window.map || !window.google?.maps) return;
-        try {
-          const { tempat, kuliner } = await fetchTempatDanKulinerCached();
-          clearMarkers();
+      _inflightBundlePromise = (async () => {
+        const [resTempat, resKuliner] = await Promise.all([
+          fetch(`${BASE_URL}/api/tempat_kuliner.php`),
+          fetch(`${BASE_URL}/api/kuliner.php`),
+        ]);
 
-          const kulinerMap = new Map();
-          kuliner.forEach((k) => {
-            kulinerMap.set(String(k.id_kuliner), k);
+        if (!resTempat.ok || !resKuliner.ok) {
+          throw new Error("Gagal mengambil data dari server.");
+        }
+
+        const [jsonTempat, jsonKuliner] = await Promise.all([
+          resTempat.json(),
+          resKuliner.json(),
+        ]);
+
+        if (!jsonTempat.status || !Array.isArray(jsonTempat.data)) {
+          throw new Error("Format data tempat kuliner tidak sesuai.");
+        }
+        if (!jsonKuliner.status || !Array.isArray(jsonKuliner.data)) {
+          throw new Error("Format data kuliner tidak sesuai.");
+        }
+
+        window.cachedTempat = jsonTempat.data;
+        window.cachedKuliner = jsonKuliner.data;
+        window._kulinerCacheTime = Date.now();
+
+        return {
+          tempat: window.cachedTempat,
+          kuliner: window.cachedKuliner,
+        };
+      })().finally(() => {
+        _inflightBundlePromise = null;
+      });
+
+      return _inflightBundlePromise;
+    }
+
+    // 1. MARKER LOKASI MAPS (MEMAKAI CACHE DATA YANG SUDAH DI-FETCH)
+    async function loadKulinerMarkers() {
+      if (!window.map || !window.google?.maps) return;
+      try {
+        const { tempat, kuliner } = await fetchTempatDanKulinerCached();
+        clearMarkers();
+
+        const kulinerMap = new Map();
+        kuliner.forEach((k) => {
+          kulinerMap.set(String(k.id_kuliner), k);
+        });
+
+        const infoWindow = new google.maps.InfoWindow();
+
+        tempat.forEach((item) => {
+          const lat = Number(item.latitude);
+          const lng = Number(item.longitude);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+          const detailKuliner = kulinerMap.get(String(item.id_kuliner)) || {};
+          const photoUrl = getSafePhoto(detailKuliner.foto || item.foto);
+
+          const marker = new google.maps.Marker({
+            position: { lat, lng },
+            map: window.map,
+            title: item.nama_tempat || item.nama_kuliner || "Kuliner",
           });
 
-          const infoWindow = new google.maps.InfoWindow();
+          marker.addListener("click", () => {
+            const content = document.createElement("div");
+            content.className = "map-popup-card";
 
-          tempat.forEach((item) => {
-            const lat = Number(item.latitude);
-            const lng = Number(item.longitude);
-            if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+            const namaTempat = item.nama_tempat || "Tempat kuliner";
+            const namaKuliner = item.nama_kuliner || detailKuliner.nama_kuliner || "-";
+            const alamat = item.alamat || "-";
 
-            const detailKuliner = kulinerMap.get(String(item.id_kuliner)) || {};
-            const photoUrl = getSafePhoto(detailKuliner.foto || item.foto);
-
-            const marker = new google.maps.Marker({
-              position: { lat, lng },
-              map: window.map,
-              title: item.nama_tempat || item.nama_kuliner || "Kuliner",
-            });
-
-            marker.addListener("click", () => {
-              const content = document.createElement("div");
-              content.className = "map-popup-card";
-
-              const namaTempat = item.nama_tempat || "Tempat kuliner";
-              const namaKuliner = item.nama_kuliner || detailKuliner.nama_kuliner || "-";
-              const alamat = item.alamat || "-";
-
-              content.innerHTML = `
+            content.innerHTML = `
                 <img src="${photoUrl}" alt="${namaKuliner}" class="map-popup-img" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/555555?text=Kuliner'" />
                 <h4 class="map-popup-title">${namaTempat}</h4>
                 <p class="map-popup-address">${alamat}</p>
               `;
-              infoWindow.setContent(content);
-              infoWindow.open(window.map, marker);
-            });
-
-            window.markers.push(marker);
+            infoWindow.setContent(content);
+            infoWindow.open(window.map, marker);
           });
-        } catch (error) {
-          console.error("Gagal memuat titik lokasi kuliner:", error);
-        }
+
+          window.markers.push(marker);
+        });
+      } catch (error) {
+        console.error("Gagal memuat titik lokasi kuliner:", error);
+      }
+    }
+
+    // 2. LOAD KULINER CARD (TANPA N+1 REQUEST DETAIL)
+    async function loadKuliner(forceRefresh = false) {
+      if (_kulinerLoading) return;
+      _kulinerLoading = true;
+      const foodGrid = document.getElementById("foodGrid");
+      const loadingIndicator = document.getElementById("loadingIndicator");
+      const emptyMessage = document.getElementById("emptyMessage");
+      const paginationContainer = document.getElementById("paginationContainer");
+
+      if (!navigator.onLine) {
+        if (loadingIndicator) loadingIndicator.style.display = "none";
+        renderKulinerOfflineUI();
+        _kulinerLoading = false;
+        return;
       }
 
-      // 2. LOAD KULINER CARD (TANPA N+1 REQUEST DETAIL)
-      async function loadKuliner(forceRefresh = false) {
-        if (_kulinerLoading) return;
-        _kulinerLoading = true;
-        const foodGrid = document.getElementById("foodGrid");
-        const loadingIndicator = document.getElementById("loadingIndicator");
-        const emptyMessage = document.getElementById("emptyMessage");
-        const paginationContainer = document.getElementById("paginationContainer");
+      if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
+      if (loadingIndicator) loadingIndicator.style.display = "block";
+      if (paginationContainer) paginationContainer.innerHTML = "";
 
-        if (!navigator.onLine) {
-          if (loadingIndicator) loadingIndicator.style.display = "none";
+      try {
+        const { tempat, kuliner } = await fetchTempatDanKulinerCached(forceRefresh);
+
+        const kulinerMap = new Map();
+        kuliner.forEach((k) => {
+          kulinerMap.set(String(k.id_kuliner), k);
+        });
+
+        const mappedList = tempat.map((item) => {
+          const detailKuliner = kulinerMap.get(String(item.id_kuliner)) || {};
+          const ratingVal = Number(
+            item.rata_rata_rating ??
+            detailKuliner.rata_rata_rating ??
+            item.rating ??
+            detailKuliner.rating ??
+            0
+          );
+
+          return {
+            ...item,
+            nama_kuliner: item.nama_kuliner || detailKuliner.nama_kuliner || detailKuliner.nama || "",
+            kategori: detailKuliner.kategori || detailKuliner.nama_kategori || item.kategori || "",
+            deskripsi: detailKuliner.deskripsi || detailKuliner.deskripsi_kuliner || "",
+            foto: item.foto || detailKuliner.foto || "",
+            harga: item.harga !== undefined && item.harga !== null ? item.harga : (detailKuliner.harga ?? 0),
+            rata_rata_rating: Number.isFinite(ratingVal) ? ratingVal : 0,
+          };
+        });
+
+        window.allKulinerMaster = mappedList;
+        window.allKuliner = [...mappedList];
+        window.currentPage = 1;
+        renderKulinerWithPagination();
+        scheduleMapInit();
+      } catch (error) {
+        console.error("Gagal memuat data kuliner:", error);
+        if (!navigator.onLine || error instanceof TypeError) {
           renderKulinerOfflineUI();
-          _kulinerLoading = false;
-          return;
+        } else {
+          if (foodGrid) {
+            foodGrid.innerHTML = "";
+            foodGrid.style.display = "none";
+          }
+          if (emptyMessage) {
+            emptyMessage.textContent = "Data Tidak Dapat Dimuat, Koneksi Terputus.";
+            emptyMessage.style.display = "block";
+          }
         }
+      } finally {
+        if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
+        if (loadingIndicator) loadingIndicator.style.display = "none";
+        _kulinerLoading = false;
+      }
+    }
 
-        if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
-        if (loadingIndicator) loadingIndicator.style.display = "block";
+    // Render Kuliner Berdasarkan Halaman Aktif (20 per halaman)
+    function renderKulinerWithPagination() {
+      const foodGrid = document.getElementById("foodGrid");
+      const emptyMessage = document.getElementById("emptyMessage");
+      if (!foodGrid) return;
+
+      if (!navigator.onLine) {
+        renderKulinerOfflineUI();
+        return;
+      }
+
+      if (!window.allKuliner || window.allKuliner.length === 0) {
+        foodGrid.innerHTML = "";
+        foodGrid.style.display = "none";
+        const paginationContainer = document.getElementById("paginationContainer");
         if (paginationContainer) paginationContainer.innerHTML = "";
 
-        try {
-          const { tempat, kuliner } = await fetchTempatDanKulinerCached(forceRefresh);
-
-          const kulinerMap = new Map();
-          kuliner.forEach((k) => {
-            kulinerMap.set(String(k.id_kuliner), k);
-          });
-
-          const mappedList = tempat.map((item) => {
-            const detailKuliner = kulinerMap.get(String(item.id_kuliner)) || {};
-            const ratingVal = Number(
-              item.rata_rata_rating ??
-              detailKuliner.rata_rata_rating ??
-              item.rating ??
-              detailKuliner.rating ??
-              0
-            );
-
-            return {
-              ...item,
-              nama_kuliner: item.nama_kuliner || detailKuliner.nama_kuliner || detailKuliner.nama || "",
-              kategori: detailKuliner.kategori || detailKuliner.nama_kategori || item.kategori || "",
-              deskripsi: detailKuliner.deskripsi || detailKuliner.deskripsi_kuliner || "",
-              foto: item.foto || detailKuliner.foto || "",
-              harga: item.harga !== undefined && item.harga !== null ? item.harga : (detailKuliner.harga ?? 0),
-              rata_rata_rating: Number.isFinite(ratingVal) ? ratingVal : 0,
-            };
-          });
-
-          window.allKulinerMaster = mappedList;
-          window.allKuliner = [...mappedList];
-          window.currentPage = 1;
-          renderKulinerWithPagination();
-          scheduleMapInit();
-        } catch (error) {
-          console.error("Gagal memuat data kuliner:", error);
-          if (!navigator.onLine || error instanceof TypeError) {
-            renderKulinerOfflineUI();
-          } else {
-            if (foodGrid) {
-              foodGrid.innerHTML = "";
-              foodGrid.style.display = "none";
-            }
-            if (emptyMessage) {
-              emptyMessage.textContent = "Data Tidak Dapat Dimuat, Koneksi Terputus.";
-              emptyMessage.style.display = "block";
-            }
-          }
-        } finally {
-          if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
-          if (loadingIndicator) loadingIndicator.style.display = "none";
-          _kulinerLoading = false;
-        }
-      }
-
-      // Render Kuliner Berdasarkan Halaman Aktif (20 per halaman)
-      function renderKulinerWithPagination() {
-        const foodGrid = document.getElementById("foodGrid");
-        const emptyMessage = document.getElementById("emptyMessage");
-        if (!foodGrid) return;
-
-        if (!navigator.onLine) {
-          renderKulinerOfflineUI();
-          return;
-        }
-
-        if (!window.allKuliner || window.allKuliner.length === 0) {
-          foodGrid.innerHTML = "";
-          foodGrid.style.display = "none";
-          const paginationContainer = document.getElementById("paginationContainer");
-          if (paginationContainer) paginationContainer.innerHTML = "";
-
-          if (emptyMessage) {
-            emptyMessage.innerHTML = `
+        if (emptyMessage) {
+          emptyMessage.innerHTML = `
               <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 40px 0; gap: 8px; font-family: 'Inter', sans-serif;">
                 <span style="color: #001b7d; font-size: 15px; font-weight: 500;">Kuliner tidak ditemukan</span>
                 <button onclick="window.location.reload()" style="background: transparent; border: none; color: #001b7d; font-size: 14px; font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; outline: none; padding: 0;">
@@ -722,90 +766,90 @@
                 </button>
               </div>
             `;
-            emptyMessage.style.display = "block";
-          }
-          return;
+          emptyMessage.style.display = "block";
         }
-
-        if (emptyMessage) emptyMessage.style.display = "none";
-        foodGrid.style.display = "flex";
-
-        const startIndex = (window.currentPage - 1) * window.itemsPerPage;
-        const endIndex = startIndex + window.itemsPerPage;
-        const paginatedItems = window.allKuliner.slice(startIndex, endIndex);
-
-        foodGrid.innerHTML = paginatedItems.map(renderFoodCard).join("");
-        renderPaginationControls();
+        return;
       }
 
-      // Render Kontrol Tombol Pagination
-      function renderPaginationControls() {
-        const paginationContainer = document.getElementById("paginationContainer");
-        if (!paginationContainer) return;
+      if (emptyMessage) emptyMessage.style.display = "none";
+      foodGrid.style.display = "flex";
 
-        const totalPages = Math.max(1, Math.ceil(window.allKuliner.length / window.itemsPerPage));
-        if (totalPages <= 1) {
-          paginationContainer.innerHTML = "";
-          return;
-        }
+      const startIndex = (window.currentPage - 1) * window.itemsPerPage;
+      const endIndex = startIndex + window.itemsPerPage;
+      const paginatedItems = window.allKuliner.slice(startIndex, endIndex);
 
-        let html = `
+      foodGrid.innerHTML = paginatedItems.map(renderFoodCard).join("");
+      renderPaginationControls();
+    }
+
+    // Render Kontrol Tombol Pagination
+    function renderPaginationControls() {
+      const paginationContainer = document.getElementById("paginationContainer");
+      if (!paginationContainer) return;
+
+      const totalPages = Math.max(1, Math.ceil(window.allKuliner.length / window.itemsPerPage));
+      if (totalPages <= 1) {
+        paginationContainer.innerHTML = "";
+        return;
+      }
+
+      let html = `
           <button class="pagination-arrow" onclick="changePage(${window.currentPage - 1})" ${window.currentPage === 1 ? 'disabled' : ''}>
             <iconify-icon icon="mdi:chevron-left" style="font-size: 14px; display: flex; align-items: center; justify-content: center;"></iconify-icon>
           </button>
         `;
 
-        for (let i = 1; i <= totalPages; i++) {
-          if (totalPages <= 5 || i === 1 || i === totalPages || (i >= window.currentPage - 1 && i <= window.currentPage + 1)) {
-            html += `
+      for (let i = 1; i <= totalPages; i++) {
+        if (totalPages <= 5 || i === 1 || i === totalPages || (i >= window.currentPage - 1 && i <= window.currentPage + 1)) {
+          html += `
               <button class="pagination-number ${i === window.currentPage ? 'active' : ''}" onclick="changePage(${i})">
                 ${i}
               </button>
             `;
-          } else if (i === window.currentPage - 2 || i === window.currentPage + 2) {
-            html += `<span style="padding: 0 4px; color: rgba(0, 0, 0, 0.5); font-weight: 500; font-size: 16px;">...</span>`;
-          }
+        } else if (i === window.currentPage - 2 || i === window.currentPage + 2) {
+          html += `<span style="padding: 0 4px; color: rgba(0, 0, 0, 0.5); font-weight: 500; font-size: 16px;">...</span>`;
         }
+      }
 
-        html += `
+      html += `
           <button class="pagination-arrow" onclick="changePage(${window.currentPage + 1})" ${window.currentPage === totalPages ? 'disabled' : ''}>
             <iconify-icon icon="mdi:chevron-right" style="font-size: 14px; display: flex; align-items: center; justify-content: center;"></iconify-icon>
           </button>
         `;
 
-        paginationContainer.innerHTML = html;
-      }
+      paginationContainer.innerHTML = html;
+    }
 
-      function changePage(page) {
-        const totalPages = Math.max(1, Math.ceil(window.allKuliner.length / window.itemsPerPage));
-        if (page < 1 || page > totalPages) return;
-        window.currentPage = page;
-        renderKulinerWithPagination();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    function changePage(page) {
+      const totalPages = Math.max(1, Math.ceil(window.allKuliner.length / window.itemsPerPage));
+      if (page < 1 || page > totalPages) return;
+      window.currentPage = page;
+      renderKulinerWithPagination();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      function renderFoodCard(item) {
-        const name = escapeHTML(item.nama_tempat || item.nama_kuliner || item.nama || "Nama kuliner");
-        const place = escapeHTML(item.nama_tempat || "Tempat belum tersedia");
-        const address = escapeHTML(item.alamat || "Alamat belum tersedia");
-        const numericPrice = Number(item.harga);
-        const price = Number.isFinite(numericPrice) ? numericPrice.toLocaleString("id-ID") : "0";
-        const photo = getSafePhoto(item.foto || item.foto_tempat || item.foto_kuliner);
-        const ratingNum = Number(item.rata_rata_rating || item.rating || 0).toFixed(1);
-        const dataQuery = new URLSearchParams({
-          id: item.id_tempat || item.id_kuliner || "",
-          nama: item.nama_kuliner || item.nama || item.nama_tempat || "Kuliner",
-          deskripsi: item.deskripsi || "Deskripsi belum tersedia.",
-          foto: photo,
-          harga: item.harga || "0",
-          alamat: `${item.nama_tempat ? item.nama_tempat + " — " : ""}${item.alamat || "Alamat tidak tersedia"}`,
-          jam: item.jam_buka && item.jam_tutup ? `${item.jam_buka.substring(0, 5)} - ${item.jam_tutup.substring(0, 5)}` : "09:00 - 21:00",
-          lat: item.latitude || "",
-          lng: item.longitude || "",
-          no_telepon: item.no_telepon || "",
-        }).toString();
+    function renderFoodCard(item) {
+      const name = escapeHTML(item.nama_tempat || item.nama_kuliner || item.nama || "Nama kuliner");
+      const place = escapeHTML(item.nama_tempat || "Tempat belum tersedia");
+      const address = escapeHTML(item.alamat || "Alamat belum tersedia");
+      const numericPrice = Number(item.harga);
+      const price = Number.isFinite(numericPrice) ? numericPrice.toLocaleString("id-ID") : "0";
+      const photo = getSafePhoto(item.foto || item.foto_tempat || item.foto_kuliner);
+      const ratingNum = Number(item.rata_rata_rating || item.rating || 0).toFixed(1);
+      const dataQuery = new URLSearchParams({
+        id: item.id_tempat || item.id_kuliner || "",
+        nama: item.nama_kuliner || item.nama || item.nama_tempat || "Kuliner",
+        deskripsi: item.deskripsi || "Deskripsi belum tersedia.",
+        foto: photo,
+        harga: item.harga || "0",
+        alamat: `${item.nama_tempat ? item.nama_tempat + " — " : ""}${item.alamat || "Alamat tidak tersedia"}`,
+        jam: item.jam_buka && item.jam_tutup ? `${item.jam_buka.substring(0, 5)} - ${item.jam_tutup.substring(0, 5)}` : "09:00 - 21:00",
+        lat: item.latitude || "",
+        lng: item.longitude || "",
+        no_telepon: item.no_telepon || "",
+      }).toString();
 
-        return `
+      return `
             <a href="detail_kuliner.html?${dataQuery}" class="food-card" style="text-decoration: none; color: inherit; cursor: pointer; display: flex; flex-direction: column;">
               <img class="food-photo" src="${photo}" alt="${name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/555555?text=Kuliner'" />
               <h3 class="food-name">${name}</h3>
@@ -822,123 +866,318 @@
               </div>
             </a>
           `;
+    }
+
+    function renderKategoriButtons(categories) {
+      const categoryList = document.getElementById("categoryList");
+      if (!categoryList || !Array.isArray(categories)) return;
+
+      let buttonsHTML = `<button type="button" class="category-btn active" data-category="semua">Semua</button>`;
+      categories.forEach((kat) => {
+        const namaKat = kat.nama_kategori || kat.kategori || "";
+        if (!namaKat) return;
+        buttonsHTML += `<button type="button" class="category-btn" data-category="${escapeHTML(namaKat.toLowerCase())}">${escapeHTML(namaKat)}</button>`;
+      });
+
+      categoryList.innerHTML = buttonsHTML;
+      setupCategoryEventListeners();
+    }
+
+    // 4. LOAD KATEGORI DINAMIS DARI API kategori.php (DENGAN CACHE SESI)
+    async function loadKategori(forceRefresh = false) {
+      const categoryList = document.getElementById("categoryList");
+      if (!categoryList) return;
+
+      if (!forceRefresh && Array.isArray(window.cachedKategori)) {
+        renderKategoriButtons(window.cachedKategori);
+        return;
       }
 
-      function renderKategoriButtons(categories) {
-        const categoryList = document.getElementById("categoryList");
-        if (!categoryList || !Array.isArray(categories)) return;
-
-        let buttonsHTML = `<button type="button" class="category-btn active" data-category="semua">Semua</button>`;
-        categories.forEach((kat) => {
-          const namaKat = kat.nama_kategori || kat.kategori || "";
-          if (!namaKat) return;
-          buttonsHTML += `<button type="button" class="category-btn" data-category="${escapeHTML(namaKat.toLowerCase())}">${escapeHTML(namaKat)}</button>`;
-        });
-
-        categoryList.innerHTML = buttonsHTML;
-        setupCategoryEventListeners();
-      }
-
-      // 4. LOAD KATEGORI DINAMIS DARI API kategori.php (DENGAN CACHE SESI)
-      async function loadKategori(forceRefresh = false) {
-        const categoryList = document.getElementById("categoryList");
-        if (!categoryList) return;
-
-        if (!forceRefresh && Array.isArray(window.cachedKategori)) {
-          renderKategoriButtons(window.cachedKategori);
-          return;
-        }
-
-        if (!forceRefresh && _inflightKategoriPromise) {
-          return _inflightKategoriPromise;
-        }
-
-        _inflightKategoriPromise = (async () => {
-          try {
-            const response = await fetch(`${BASE_URL}/api/kategori.php`);
-            if (!response.ok) throw new Error("Gagal mengambil data kategori.");
-
-            const jsonResult = await response.json();
-            if (!jsonResult.status || !Array.isArray(jsonResult.data)) return;
-
-            window.cachedKategori = jsonResult.data;
-            renderKategoriButtons(window.cachedKategori);
-          } catch (error) {
-            console.error("Gagal memuat kategori dari API:", error);
-          }
-        })().finally(() => {
-          _inflightKategoriPromise = null;
-        });
-
+      if (!forceRefresh && _inflightKategoriPromise) {
         return _inflightKategoriPromise;
       }
 
-      // 5. EVENT LISTENER TOMBOL KATEGORI MENGGUNAKAN API filter_kuliner.php
-      function setupCategoryEventListeners() {
-        const categoryBtns = document.querySelectorAll(".category-btn");
+      _inflightKategoriPromise = (async () => {
+        try {
+          const response = await fetch(`${BASE_URL}/api/kategori.php`);
+          if (!response.ok) throw new Error("Gagal mengambil data kategori.");
 
-        categoryBtns.forEach((button) => {
-          button.addEventListener("click", async () => {
-            const selectedCat = button.getAttribute("data-category") || "semua";
-            window.selectedCategory = selectedCat;
+          const jsonResult = await response.json();
+          if (!jsonResult.status || !Array.isArray(jsonResult.data)) return;
 
-            categoryBtns.forEach((btn) => btn.classList.remove("active"));
-            button.classList.add("active");
+          window.cachedKategori = jsonResult.data;
+          renderKategoriButtons(window.cachedKategori);
+        } catch (error) {
+          console.error("Gagal memuat kategori dari API:", error);
+        }
+      })().finally(() => {
+        _inflightKategoriPromise = null;
+      });
 
+      return _inflightKategoriPromise;
+    }
+
+    // 5. EVENT LISTENER TOMBOL KATEGORI MENGGUNAKAN API filter_kuliner.php
+    function setupCategoryEventListeners() {
+      const categoryBtns = document.querySelectorAll(".category-btn");
+
+      categoryBtns.forEach((button) => {
+        button.addEventListener("click", async () => {
+          const selectedCat = button.getAttribute("data-category") || "semua";
+          window.selectedCategory = selectedCat;
+
+          categoryBtns.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const foodGrid = document.getElementById("foodGrid");
+          const loadingIndicator = document.getElementById("loadingIndicator");
+          const emptyMessage = document.getElementById("emptyMessage");
+          const paginationContainer = document.getElementById("paginationContainer");
+
+          if (!navigator.onLine) {
+            if (loadingIndicator) loadingIndicator.style.display = "none";
+            renderKulinerOfflineUI();
+            return;
+          }
+
+          if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
+          if (loadingIndicator) loadingIndicator.style.display = "block";
+          if (paginationContainer) paginationContainer.innerHTML = "";
+
+          try {
+            if (selectedCat === "semua") {
+              if (Array.isArray(window.allKulinerMaster) && window.allKulinerMaster.length > 0) {
+                window.allKuliner = [...window.allKulinerMaster];
+                window.currentPage = 1;
+                renderKulinerWithPagination();
+              } else {
+                await loadKuliner();
+              }
+              return;
+            }
+
+            const activeKeyword = document.getElementById("searchInput")?.value.trim() || "";
+            const url = activeKeyword
+              ? `${BASE_URL}/api/search.php?q=${encodeURIComponent(activeKeyword)}&kategori=${encodeURIComponent(selectedCat)}`
+              : `${BASE_URL}/api/filter_kuliner.php?kategori=${encodeURIComponent(selectedCat)}`;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Gagal mengambil data berdasarkan kategori.");
+
+            const jsonResult = await response.json();
+            const rawData = jsonResult.status && Array.isArray(jsonResult.data) ? jsonResult.data : [];
+
+            window.allKuliner = rawData.map((item) => {
+              return {
+                ...item,
+                nama_kuliner: item.nama_kuliner || item.nama || "",
+                nama_tempat: item.nama_tempat || "Tempat belum tersedia",
+                alamat: item.alamat || "Alamat belum tersedia",
+                deskripsi: item.deskripsi || "",
+                foto: item.foto || "",
+                harga: item.harga !== undefined && item.harga !== null ? item.harga : 0,
+                rata_rata_rating: item.rata_rata_rating || item.rating || 0,
+              };
+            });
+
+            window.currentPage = 1;
+            renderKulinerWithPagination();
+          } catch (error) {
+            console.error("Gagal filter kategori:", error);
+            if (!navigator.onLine || error instanceof TypeError) {
+              renderKulinerOfflineUI();
+            } else {
+              if (foodGrid) {
+                foodGrid.innerHTML = "";
+                foodGrid.style.display = "none";
+              }
+              if (emptyMessage) {
+                emptyMessage.textContent = "Gagal memuat data kategori.";
+                emptyMessage.style.display = "block";
+              }
+            }
+          } finally {
+            if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
+            if (loadingIndicator) loadingIndicator.style.display = "none";
+          }
+        });
+      });
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (character) => {
+        const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+        return entities[character];
+      });
+    }
+
+    function getSafePhoto(value) {
+      const photo = String(value || "").trim();
+      if (!photo) return "https://placehold.co/400x300/e0e0e0/555555?text=Kuliner";
+
+      if (/^(https?:\/\/)/i.test(photo) && !/^javascript:/i.test(photo)) {
+        return escapeHTML(photo);
+      }
+
+      if (photo.startsWith("/")) {
+        return escapeHTML(photo);
+      }
+
+      return escapeHTML(`${BASE_URL}/uploads/${photo.replace(/^uploads\//, "")}`);
+    }
+
+    function showPopupModal(isSuccess, message) {
+      const modal = document.getElementById("responseModal");
+      const modalIcon = document.getElementById("modalIcon");
+      const modalMessage = document.getElementById("modalMessage");
+      const mapEl = document.getElementById("map");
+
+      if (!modal || !modalIcon || !modalMessage) return;
+
+      if (isSuccess) {
+        modalIcon.innerHTML = `<iconify-icon icon="mdi:check-circle" style="color:#28a745;font-size:39px; margin-bottom: 8px;"></iconify-icon>`;
+      } else {
+        modalIcon.innerHTML = `<iconify-icon icon="entypo:circle-with-cross" style="color:#ea3829;font-size:39px; margin-bottom: 8px;"></iconify-icon>`;
+      }
+
+      modalMessage.innerHTML = `
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+            <span style="color: #001b7d; font-family: 'Inter'; font-weight: 400; font-size: 16px; text-align: center; margin: 0;">${message || (isSuccess ? "Berhasil" : "Gagal, silahkan coba lagi")}</span>
+          </div>
+        `;
+
+      if (mapEl) mapEl.style.visibility = "hidden";
+      modal.classList.add("show");
+    }
+
+    async function checkGoogleLoginSession() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const googleStatus = urlParams.get("google");
+      const googleType = urlParams.get("type");
+      const userDataRaw = urlParams.get("user");
+      const role = urlParams.get("role") || "user";
+
+      if (googleStatus === "success" || googleStatus === "failed") {
+        window.location.replace("login.html" + window.location.search);
+        return;
+      }
+
+      if (googleStatus === "success") {
+        if (userDataRaw) {
+          try {
+            let decodedData = userDataRaw;
+            for (let i = 0; i < 3; i++) {
+              if (decodedData.includes("%")) decodedData = decodeURIComponent(decodedData);
+            }
+            const userObj = typeof decodedData === "string" ? JSON.parse(decodedData) : decodedData;
+            localStorage.setItem("user", JSON.stringify(userObj));
+            localStorage.setItem("role", role);
+          } catch (e) {
+            console.error("Gagal simpan session Google:", e);
+            localStorage.setItem("user", JSON.stringify({ name: "Google User" }));
+            localStorage.setItem("role", role);
+          }
+        } else {
+          localStorage.setItem("user", JSON.stringify({ name: "Google User" }));
+          localStorage.setItem("role", role);
+        }
+
+        if (typeof window.initNavbarState === "function") {
+          window.initNavbarState();
+        }
+
+        const pesan = googleType === "register" ? "Pendaftaran dengan Google berhasil" : "Masuk dengan Google berhasil";
+        showPopupModal(true, pesan);
+        window.history.replaceState(null, null, window.location.pathname);
+      }
+    }
+
+    // 6. DOMContentLoaded (PENCARIAN DENGAN DEBOUNCE & INISIALISASI)
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("searchInput");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+      let searchDebounceTimer = null;
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          clearTimeout(searchDebounceTimer);
+          const rawKeyword = e.target.value.trim().toLowerCase();
+
+          searchDebounceTimer = setTimeout(async () => {
             const foodGrid = document.getElementById("foodGrid");
-            const loadingIndicator = document.getElementById("loadingIndicator");
             const emptyMessage = document.getElementById("emptyMessage");
             const paginationContainer = document.getElementById("paginationContainer");
 
             if (!navigator.onLine) {
-              if (loadingIndicator) loadingIndicator.style.display = "none";
               renderKulinerOfflineUI();
               return;
             }
 
-            if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
-            if (loadingIndicator) loadingIndicator.style.display = "block";
-            if (paginationContainer) paginationContainer.innerHTML = "";
-
-            try {
-              if (selectedCat === "semua") {
-                if (Array.isArray(window.allKulinerMaster) && window.allKulinerMaster.length > 0) {
+            if (rawKeyword === "") {
+              try {
+                if (window.selectedCategory && window.selectedCategory !== "semua") {
+                  const res = await fetch(`${BASE_URL}/api/filter_kuliner.php?kategori=${encodeURIComponent(window.selectedCategory)}`);
+                  if (!res.ok) throw new Error("Gagal mengambil data kategori.");
+                  const json = await res.json();
+                  window.allKuliner = json.status && Array.isArray(json.data) ? json.data : [];
+                  window.currentPage = 1;
+                  renderKulinerWithPagination();
+                } else if (Array.isArray(window.allKulinerMaster) && window.allKulinerMaster.length > 0) {
                   window.allKuliner = [...window.allKulinerMaster];
                   window.currentPage = 1;
                   renderKulinerWithPagination();
                 } else {
                   await loadKuliner();
                 }
-                return;
+              } catch (error) {
+                console.error("Gagal mereset pencarian:", error);
+                if (!navigator.onLine || error instanceof TypeError) {
+                  renderKulinerOfflineUI();
+                } else if (emptyMessage) {
+                  emptyMessage.textContent = "Gagal memuat ulang data kuliner.";
+                  emptyMessage.style.display = "block";
+                }
+              }
+              return;
+            }
+
+            if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
+            if (paginationContainer) paginationContainer.innerHTML = "";
+
+            try {
+              const searchWords = rawKeyword.split(/\s+/).filter(Boolean);
+              let sourceData = Array.isArray(window.allKulinerMaster) && window.allKulinerMaster.length > 0
+                ? window.allKulinerMaster
+                : [];
+
+              if (sourceData.length === 0) {
+                const activeKategori = window.selectedCategory && window.selectedCategory !== "semua"
+                  ? window.selectedCategory
+                  : "";
+                const searchUrl = activeKategori
+                  ? `${BASE_URL}/api/search.php?q=${encodeURIComponent(rawKeyword)}&kategori=${encodeURIComponent(activeKategori)}`
+                  : `${BASE_URL}/api/search.php?q=${encodeURIComponent(rawKeyword)}`;
+                const response = await fetch(searchUrl);
+                if (response.ok) {
+                  const jsonResult = await response.json();
+                  sourceData = jsonResult.status && Array.isArray(jsonResult.data) ? jsonResult.data : [];
+                }
               }
 
-              const activeKeyword = document.getElementById("searchInput")?.value.trim() || "";
-              const url = activeKeyword
-                ? `${BASE_URL}/api/search.php?q=${encodeURIComponent(activeKeyword)}&kategori=${encodeURIComponent(selectedCat)}`
-                : `${BASE_URL}/api/filter_kuliner.php?kategori=${encodeURIComponent(selectedCat)}`;
-              const response = await fetch(url);
-              if (!response.ok) throw new Error("Gagal mengambil data berdasarkan kategori.");
-
-              const jsonResult = await response.json();
-              const rawData = jsonResult.status && Array.isArray(jsonResult.data) ? jsonResult.data : [];
-
-              window.allKuliner = rawData.map((item) => {
-                return {
-                  ...item,
-                  nama_kuliner: item.nama_kuliner || item.nama || "",
-                  nama_tempat: item.nama_tempat || "Tempat belum tersedia",
-                  alamat: item.alamat || "Alamat belum tersedia",
-                  deskripsi: item.deskripsi || "",
-                  foto: item.foto || "",
-                  harga: item.harga !== undefined && item.harga !== null ? item.harga : 0,
-                  rata_rata_rating: item.rata_rata_rating || item.rating || 0,
-                };
+              const activeKat = window.selectedCategory && window.selectedCategory !== "semua"
+                ? window.selectedCategory.toLowerCase()
+                : "";
+              window.allKuliner = sourceData.filter((item) => {
+                const searchableText = `${item.nama_kuliner || item.nama || ""} ${item.nama_tempat || ""} ${item.alamat || ""}`.toLowerCase();
+                const matchKeyword = searchWords.every((word) => searchableText.includes(word));
+                const itemCategory = String(item.nama_kategori || item.kategori || "").toLowerCase();
+                const matchKategori = !activeKat || itemCategory === activeKat;
+                return matchKeyword && matchKategori;
               });
 
               window.currentPage = 1;
               renderKulinerWithPagination();
             } catch (error) {
-              console.error("Gagal filter kategori:", error);
+              console.error("Gagal melakukan pencarian:", error);
               if (!navigator.onLine || error instanceof TypeError) {
                 renderKulinerOfflineUI();
               } else {
@@ -947,247 +1186,54 @@
                   foodGrid.style.display = "none";
                 }
                 if (emptyMessage) {
-                  emptyMessage.textContent = "Gagal memuat data kategori.";
+                  emptyMessage.textContent = "Terjadi kesalahan saat mencari data.";
                   emptyMessage.style.display = "block";
                 }
               }
             } finally {
               if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
-              if (loadingIndicator) loadingIndicator.style.display = "none";
             }
-          });
+          }, 300);
         });
       }
 
-      function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, (character) => {
-          const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-          return entities[character];
-        });
-      }
-
-      function getSafePhoto(value) {
-        const photo = String(value || "").trim();
-        if (!photo) return "https://placehold.co/400x300/e0e0e0/555555?text=Kuliner";
-
-        if (/^(https?:\/\/)/i.test(photo) && !/^javascript:/i.test(photo)) {
-          return escapeHTML(photo);
-        }
-
-        if (photo.startsWith("/")) {
-          return escapeHTML(photo);
-        }
-
-        return escapeHTML(`${BASE_URL}/uploads/${photo.replace(/^uploads\//, "")}`);
-      }
-
-      function showPopupModal(isSuccess, message) {
-        const modal = document.getElementById("responseModal");
-        const modalIcon = document.getElementById("modalIcon");
-        const modalMessage = document.getElementById("modalMessage");
-        const mapEl = document.getElementById("map");
-
-        if (!modal || !modalIcon || !modalMessage) return;
-
-        if (isSuccess) {
-          modalIcon.innerHTML = `<iconify-icon icon="mdi:check-circle" style="color:#28a745;font-size:39px; margin-bottom: 8px;"></iconify-icon>`;
-        } else {
-          modalIcon.innerHTML = `<iconify-icon icon="entypo:circle-with-cross" style="color:#ea3829;font-size:39px; margin-bottom: 8px;"></iconify-icon>`;
-        }
-
-        modalMessage.innerHTML = `
-          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
-            <span style="color: #001b7d; font-family: 'Inter'; font-weight: 400; font-size: 16px; text-align: center; margin: 0;">${message || (isSuccess ? "Berhasil" : "Gagal, silahkan coba lagi")}</span>
-          </div>
-        `;
-
-        if (mapEl) mapEl.style.visibility = "hidden";
-        modal.classList.add("show");
-      }
-
-      async function checkGoogleLoginSession() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const googleStatus = urlParams.get("google");
-        const googleType = urlParams.get("type");
-        const userDataRaw = urlParams.get("user");
-        const role = urlParams.get("role") || "user";
-
-        if (googleStatus === "success" || googleStatus === "failed") {
-          window.location.replace("login.html" + window.location.search);
-          return;
-        }
-
-        if (googleStatus === "success") {
-          if (userDataRaw) {
-            try {
-              let decodedData = userDataRaw;
-              for (let i = 0; i < 3; i++) {
-                if (decodedData.includes("%")) decodedData = decodeURIComponent(decodedData);
-              }
-              const userObj = typeof decodedData === "string" ? JSON.parse(decodedData) : decodedData;
-              localStorage.setItem("user", JSON.stringify(userObj));
-              localStorage.setItem("role", role);
-            } catch (e) {
-              console.error("Gagal simpan session Google:", e);
-              localStorage.setItem("user", JSON.stringify({ name: "Google User" }));
-              localStorage.setItem("role", role);
-            }
-          } else {
-            localStorage.setItem("user", JSON.stringify({ name: "Google User" }));
-            localStorage.setItem("role", role);
-          }
+      if (modalCloseBtn) {
+        modalCloseBtn.addEventListener("click", () => {
+          const mapEl = document.getElementById("map");
+          if (mapEl) mapEl.style.visibility = "visible";
+          const responseModal = document.getElementById("responseModal");
+          if (responseModal) responseModal.classList.remove("show");
 
           if (typeof window.initNavbarState === "function") {
             window.initNavbarState();
           }
-
-          const pesan = googleType === "register" ? "Pendaftaran dengan Google berhasil" : "Masuk dengan Google berhasil";
-          showPopupModal(true, pesan);
-          window.history.replaceState(null, null, window.location.pathname);
-        }
+        });
       }
 
-      // 6. DOMContentLoaded (PENCARIAN DENGAN DEBOUNCE & INISIALISASI)
-     document.addEventListener("DOMContentLoaded", () => {
-        const searchInput = document.getElementById("searchInput");
-        const modalCloseBtn = document.getElementById("modalCloseBtn");
-        let searchDebounceTimer = null;
+      const KULINER_UPDATED_AT_KEY = "mangan_yukk_kuliner_updated_at";
+      const KULINER_LAST_SEEN_UPDATED_KEY = "mangan_yukk_kuliner_seen_updated_at";
+      const latestUpdatedAt = localStorage.getItem(KULINER_UPDATED_AT_KEY);
+      const lastSeenUpdatedAt = sessionStorage.getItem(KULINER_LAST_SEEN_UPDATED_KEY);
+      const shouldForceRefresh = Boolean(latestUpdatedAt && latestUpdatedAt !== lastSeenUpdatedAt);
 
-        if (searchInput) {
-          searchInput.addEventListener("input", (e) => {
-            clearTimeout(searchDebounceTimer);
-            const rawKeyword = e.target.value.trim().toLowerCase();
+      if (shouldForceRefresh) {
+        window.cachedTempat = null;
+        window.cachedKuliner = null;
+        window.allKulinerMaster = [];
+        try {
+          sessionStorage.setItem(KULINER_LAST_SEEN_UPDATED_KEY, latestUpdatedAt);
+        } catch (_) { }
+      }
 
-            searchDebounceTimer = setTimeout(async () => {
-              const foodGrid = document.getElementById("foodGrid");
-              const emptyMessage = document.getElementById("emptyMessage");
-              const paginationContainer = document.getElementById("paginationContainer");
+      loadKuliner(shouldForceRefresh);
+      loadKategori(shouldForceRefresh);
+      checkGoogleLoginSession();
+    });
+  </script>
 
-              if (!navigator.onLine) {
-                renderKulinerOfflineUI();
-                return;
-              }
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAWpY_ZOv8RR5Uq98TFLZHLq7qmLY5n-oU&callback=initMap"
+    onerror="showMapError()" async defer></script>
+</body>
 
-              if (rawKeyword === "") {
-                try {
-                  if (window.selectedCategory && window.selectedCategory !== "semua") {
-                    const res = await fetch(`${BASE_URL}/api/filter_kuliner.php?kategori=${encodeURIComponent(window.selectedCategory)}`);
-                    if (!res.ok) throw new Error("Gagal mengambil data kategori.");
-                    const json = await res.json();
-                    window.allKuliner = json.status && Array.isArray(json.data) ? json.data : [];
-                    window.currentPage = 1;
-                    renderKulinerWithPagination();
-                  } else if (Array.isArray(window.allKulinerMaster) && window.allKulinerMaster.length > 0) {
-                    window.allKuliner = [...window.allKulinerMaster];
-                    window.currentPage = 1;
-                    renderKulinerWithPagination();
-                  } else {
-                    await loadKuliner();
-                  }
-                } catch (error) {
-                  console.error("Gagal mereset pencarian:", error);
-                  if (!navigator.onLine || error instanceof TypeError) {
-                    renderKulinerOfflineUI();
-                  } else if (emptyMessage) {
-                    emptyMessage.textContent = "Gagal memuat ulang data kuliner.";
-                    emptyMessage.style.display = "block";
-                  }
-                }
-                return;
-              }
-
-              if (foodGrid) foodGrid.setAttribute("aria-busy", "true");
-              if (paginationContainer) paginationContainer.innerHTML = "";
-
-              try {
-                const searchWords = rawKeyword.split(/\s+/).filter(Boolean);
-                let sourceData = Array.isArray(window.allKulinerMaster) && window.allKulinerMaster.length > 0
-                  ? window.allKulinerMaster
-                  : [];
-
-                if (sourceData.length === 0) {
-                  const activeKategori = window.selectedCategory && window.selectedCategory !== "semua"
-                    ? window.selectedCategory
-                    : "";
-                  const searchUrl = activeKategori
-                    ? `${BASE_URL}/api/search.php?q=${encodeURIComponent(rawKeyword)}&kategori=${encodeURIComponent(activeKategori)}`
-                    : `${BASE_URL}/api/search.php?q=${encodeURIComponent(rawKeyword)}`;
-                  const response = await fetch(searchUrl);
-                  if (response.ok) {
-                    const jsonResult = await response.json();
-                    sourceData = jsonResult.status && Array.isArray(jsonResult.data) ? jsonResult.data : [];
-                  }
-                }
-
-                const activeKat = window.selectedCategory && window.selectedCategory !== "semua"
-                  ? window.selectedCategory.toLowerCase()
-                  : "";
-                window.allKuliner = sourceData.filter((item) => {
-                  const searchableText = `${item.nama_kuliner || item.nama || ""} ${item.nama_tempat || ""} ${item.alamat || ""}`.toLowerCase();
-                  const matchKeyword = searchWords.every((word) => searchableText.includes(word));
-                  const itemCategory = String(item.nama_kategori || item.kategori || "").toLowerCase();
-                  const matchKategori = !activeKat || itemCategory === activeKat;
-                  return matchKeyword && matchKategori;
-                });
-
-                window.currentPage = 1;
-                renderKulinerWithPagination();
-              } catch (error) {
-                console.error("Gagal melakukan pencarian:", error);
-                if (!navigator.onLine || error instanceof TypeError) {
-                  renderKulinerOfflineUI();
-                } else {
-                  if (foodGrid) {
-                    foodGrid.innerHTML = "";
-                    foodGrid.style.display = "none";
-                  }
-                  if (emptyMessage) {
-                    emptyMessage.textContent = "Terjadi kesalahan saat mencari data.";
-                    emptyMessage.style.display = "block";
-                  }
-                }
-              } finally {
-                if (foodGrid) foodGrid.setAttribute("aria-busy", "false");
-              }
-            }, 300);
-          });
-        }
-
-        if (modalCloseBtn) {
-          modalCloseBtn.addEventListener("click", () => {
-            const mapEl = document.getElementById("map");
-            if (mapEl) mapEl.style.visibility = "visible";
-            const responseModal = document.getElementById("responseModal");
-            if (responseModal) responseModal.classList.remove("show");
-
-            if (typeof window.initNavbarState === "function") {
-              window.initNavbarState();
-            }
-          });
-        }
-
-        const KULINER_UPDATED_AT_KEY = "mangan_yukk_kuliner_updated_at";
-        const KULINER_LAST_SEEN_UPDATED_KEY = "mangan_yukk_kuliner_seen_updated_at";
-        const latestUpdatedAt = localStorage.getItem(KULINER_UPDATED_AT_KEY);
-        const lastSeenUpdatedAt = sessionStorage.getItem(KULINER_LAST_SEEN_UPDATED_KEY);
-        const shouldForceRefresh = Boolean(latestUpdatedAt && latestUpdatedAt !== lastSeenUpdatedAt);
-
-        if (shouldForceRefresh) {
-          window.cachedTempat = null;
-          window.cachedKuliner = null;
-          window.allKulinerMaster = [];
-          try {
-            sessionStorage.setItem(KULINER_LAST_SEEN_UPDATED_KEY, latestUpdatedAt);
-          } catch (_) {}
-        }
-
-        loadKuliner(shouldForceRefresh);
-        loadKategori(shouldForceRefresh);
-        checkGoogleLoginSession();
-      });
-    </script>
-
-    <!-- Google Maps API -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVvRFXYROg0f3v3GQQnuTI7yrIc6FwrvM&callback=initMap" onerror="showMapError()" async defer></script>
-  </body>
 </html>

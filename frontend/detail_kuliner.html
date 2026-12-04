@@ -1359,7 +1359,11 @@
           console.error("Gagal memuat detail kuliner dari backend:", error);
           document.body.classList.remove("detail-page-loaded");
           if (detailContent) detailContent.hidden = true;
-          if (errorState) errorState.style.display = "flex";
+          if (!navigator.onLine || error instanceof TypeError) {
+            showDetailConnectionError("Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan coba lagi.");
+          } else if (errorState) {
+            errorState.style.display = "flex";
+          }
         }
 
         const btnBookmark = document.getElementById("btnBookmark");
@@ -1556,6 +1560,62 @@
           return entities[character];
         });
       }
+
+      function showDetailConnectionError(message) {
+        const modal = document.getElementById("connectionErrorModal");
+        const title = document.getElementById("connectionErrorTitle");
+        const detail = document.getElementById("connectionErrorMessage");
+        const retryBtn = document.getElementById("retryConnectionButton");
+        if (!modal) return;
+        const isOffline = !navigator.onLine;
+        if (title) title.textContent = isOffline ? "Tidak ada koneksi internet" : "Tidak dapat terhubung ke server";
+        if (detail) {
+          detail.textContent = isOffline
+            ? "Periksa koneksi internet Anda dan coba lagi."
+            : message || "Periksa koneksi internet Anda dan coba lagi.";
+        }
+        modal.hidden = false;
+        if (retryBtn) {
+          retryBtn.onclick = () => {
+            if (!navigator.onLine) {
+              if (title) title.textContent = "Tidak ada koneksi internet";
+              if (detail) detail.textContent = "Periksa koneksi internet Anda dan coba lagi.";
+              return;
+            }
+            modal.hidden = true;
+            if (!document.body.classList.contains("detail-page-loaded")) {
+              window.location.reload();
+            }
+          };
+          retryBtn.focus();
+        }
+      }
+
+      window.addEventListener("offline", () => {
+        showDetailConnectionError("Periksa koneksi internet Anda dan coba lagi.");
+      });
+
+      window.addEventListener("online", () => {
+        const modal = document.getElementById("connectionErrorModal");
+        if (modal && document.body.classList.contains("detail-page-loaded")) {
+          modal.hidden = true;
+        }
+      });
     </script>
+
+    <!-- Modal Koneksi Terputus -->
+    <div id="connectionErrorModal" class="connection-error-overlay" hidden>
+      <section class="connection-error-dialog" role="alertdialog" aria-modal="true"
+        aria-labelledby="connectionErrorTitle" aria-describedby="connectionErrorMessage">
+        <svg class="connection-error-icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2 8.8C7.6 3.9 16.4 3.9 22 8.8M5.2 12.4c3.8-3.2 9.8-3.2 13.6 0M8.7 16c1.9-1.6 4.7-1.6 6.6 0" />
+          <path d="M12 19.5h.01" stroke-width="3.5" />
+          <path d="m3 3 18 18" />
+        </svg>
+        <p id="connectionErrorTitle" class="connection-error-title">Tidak ada koneksi internet</p>
+        <p id="connectionErrorMessage" class="connection-error-message">Periksa koneksi internet Anda dan coba lagi.</p>
+        <button id="retryConnectionButton" class="connection-retry-button" type="button">Coba lagi</button>
+      </section>
+    </div>
   </body>
 </html>
